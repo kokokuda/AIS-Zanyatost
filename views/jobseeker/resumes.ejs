@@ -1,0 +1,207 @@
+<%- include('../partials/head', {
+  title,
+  styles: ['/css/resumes.css']
+}) %>
+
+<div class="page-layout">
+  <%- include('../partials/nav-jobseeker', { current }) %>
+
+  <main class="main-content">
+    <%- include('../partials/topbar', { title }) %>
+
+    <section class="content-section">
+      <div class="section-heading">
+        <div>
+          <h2>Мои резюме</h2>
+          <p>Управление вашими резюме и профессиональной информацией</p>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="openResumeModal">
+        Создать резюме
+        </button>
+      </div>
+
+      <% if (resumes.length === 0) { %>
+        <div class="empty-state">
+            <h3>У вас пока нет резюме</h3>
+            <p>
+                Создайте резюме, чтобы работодатели могли ознакомиться
+                с вашим опытом, образованием и навыками.
+            </p>
+            </div>
+      <% } else { %>
+        <div class="resume-list">
+          <% resumes.forEach(resume => { %>
+            <article class="resume-card">
+              <div class="resume-card-header">
+                <h3><%= resume.Желаемая_должность %></h3>
+                <span class="resume-date">
+                  Создано:
+                  <%= new Date(resume.Дата_создания).toLocaleDateString('ru-RU') %>
+                </span>
+              </div>
+
+              <div class="resume-details">
+                <p>
+                  <strong>Опыт работы:</strong>
+                  <%= resume.Опыт_лет %> лет
+                </p>
+
+                <p>
+                  <strong>Образование:</strong>
+                  <%= resume.Образование || 'Не указано' %>
+                </p>
+
+                <p>
+                  <strong>Навыки:</strong>
+                  <%= resume.Навыки || 'Не указаны' %>
+                </p>
+
+                <p>
+                  <strong>Желаемая зарплата:</strong>
+                  <%= resume.Желаемая_зарплата
+                    ? Number(resume.Желаемая_зарплата).toLocaleString('ru-RU') + ' ₽'
+                    : 'Не указана' %>
+                </p>
+
+                <p>
+                  <strong>Регион:</strong>
+                  <%= resume.Регион || 'Не указан' %>
+                </p>
+                <p><strong>Файл резюме:</strong> <% if (resume.Путь_к_файлу) { %><a href="<%= resume.Путь_к_файлу %>" target="_blank" rel="noopener">Открыть загруженный файл</a><% } else { %>Не загружен<% } %></p>
+              </div>
+
+              <div class="resume-actions">
+                <a
+                  href="/jobseeker/resumes/<%= resume.Код_резюме %>/edit"
+                  class="btn btn-secondary"
+                >
+                  Редактировать
+                </a>
+
+                <form
+                  action="/jobseeker/resumes/<%= resume.Код_резюме %>/delete"
+                  method="POST"
+                  onsubmit="return confirm('Вы действительно хотите удалить это резюме?')"
+                >
+                  <button type="submit" class="btn btn-danger">
+                    Удалить
+                  </button>
+                </form>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</div>
+
+
+
+<div class="modal-overlay" id="resumeModal">
+  <div class="modal-window">
+    <div class="modal-header">
+      <div>
+        <h2>Создание резюме</h2>
+        <p>Заполните информацию о себе и желаемой работе</p>
+      </div>
+
+      <button type="button" class="modal-close" id="closeResumeModal">
+        &times;
+      </button>
+    </div>
+
+    <form action="/jobseeker/resumes" method="POST" enctype="multipart/form-data" class="resume-form">
+      <div class="form-group">
+        <label for="position">Желаемая должность *</label>
+        <input
+          type="text"
+          id="position"
+          name="position"
+          maxlength="150"
+          placeholder="Например, бухгалтер"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="experience">Опыт работы (лет) *</label>
+        <input
+          type="number"
+          id="experience"
+          name="experience"
+          min="0"
+          max="255"
+          value="0"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="education">Образование</label>
+        <input
+          type="text"
+          id="education"
+          name="education"
+          maxlength="200"
+          placeholder="Например, высшее"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="skills">Профессиональные навыки</label>
+        <textarea
+          id="skills"
+          name="skills"
+          maxlength="1000"
+          rows="4"
+          placeholder="Опишите ваши навыки и компетенции"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="salary">Желаемая зарплата (руб.)</label>
+        <input
+          type="number"
+          id="salary"
+          name="salary"
+          min="0"
+          step="0.01"
+          placeholder="Например, 50000"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="resumeFile">Файл резюме (PDF, DOC, DOCX; до 5 МБ)</label>
+        <input type="file" id="resumeFile" name="resumeFile" accept=".pdf,.doc,.docx">
+        <small>Можно заполнить поля вручную и дополнительно приложить файл.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="region">Регион</label>
+        <input
+          type="text"
+          id="region"
+          name="region"
+          maxlength="100"
+          placeholder="Например, Санкт-Петербург"
+        >
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelResumeModal">
+          Отмена
+        </button>
+
+        <button type="submit" class="btn btn-primary">
+          Сохранить резюме
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/resumes.js"></script>
+
+<%- include('../partials/foot') %>

@@ -1,0 +1,34 @@
+<%- include('partials/head', { title: title, styles: ['/css/login.css'] }) %>
+<body>
+<% const tabs = [
+  { key: 'seeker', label: 'Соискатель', lead: 'Поиск вакансий, постановка на учёт, пособие по безработице.', example: 'ivanova@example.com' },
+  { key: 'employer', label: 'Работодатель', lead: 'Размещение вакансий, отклики и приглашения на собеседование.', example: 'hr@logistic-plus.example.com' },
+  { key: 'specialist', label: 'Специалист ЦЗН', lead: 'Рассмотрение заявлений, назначение пособий, направление на обучение.', example: 'petrov@czn.example.com' },
+  { key: 'analyst', label: 'Аналитик', lead: 'Анализ рынка труда, статистика и формирование отчётов.', example: 'sidorova@czn.example.com' },
+  { key: 'admin', label: 'Администратор', lead: 'Управление учётными записями и контроль работы системы.', example: 'volkov@czn.example.com' },
+]; %>
+<header class="topbar"><div class="brand">АИС «Занятость»<small>Содействие занятости населения</small></div></header>
+<main class="container"><div class="card">
+  <h1>Вход в систему</h1>
+  <% if (error) { %><p class="warn" role="alert"><%= error %></p><% } %>
+  <div class="role-switch">
+    <% tabs.forEach((t) => { %><input type="radio" name="role-tab" id="tab-<%= t.key %>"<%= t.key === role ? ' checked' : '' %>><% }) %>
+    <div class="tabs"><% tabs.forEach((t) => { %><label for="tab-<%= t.key %>"><%= t.label %></label><% }) %></div>
+    <div class="panels"><% tabs.forEach((t) => { %>
+      <section class="panel panel-<%= t.key %>">
+        <p class="lead"><%= t.lead %></p>
+        <form action="/login" method="post">
+          <input type="hidden" name="role" value="<%= t.key %>">
+          <div class="field"><label for="<%= t.key %>-email">Электронная почта</label><input type="email" id="<%= t.key %>-email" name="email" autocomplete="username" placeholder="<%= t.example %>" required></div>
+          <div class="field"><label for="<%= t.key %>-pass">Пароль</label><input type="password" id="<%= t.key %>-pass" name="password" autocomplete="current-password" required></div>
+          <button type="submit" class="btn btn-primary">Войти</button>
+        </form>
+        <% if (t.key === 'seeker' || t.key === 'employer') { %>
+          <p class="register-link">Нет аккаунта? <a href="/register?role=<%= t.key %>">Зарегистрироваться</a></p>
+        <% } %>
+        <div class="divider">или</div><a class="btn btn-outline" href="/esia?role=<%= t.key %>">Войти через Госуслуги (ЕСИА)</a>
+      </section>
+    <% }) %></div>
+  </div>
+</div><p class="note">Учебная версия. Вход через ЕСИА имитируется.</p></main>
+<%- include('partials/foot') %>

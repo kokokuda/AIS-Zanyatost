@@ -1,0 +1,13 @@
+<% const items = [
+  ['/employer/vacancies', 'Мои вакансии'],
+  ['/employer/vacancies/new', 'Разместить вакансию'],
+  ['/employer/responses', 'Отклики'],
+  ['/employer/interviews', 'Собеседования'],
+]; %>
+<nav class="nav" aria-label="Разделы кабинета работодателя">
+  <ul>
+    <% items.forEach(([href, text]) => { %>
+    <li><a href="<%= href %>"<% if (href === current || (href === '/employer/vacancies' && current === '/employer/vacancies')) { %> aria-current="page"<% } %>><%= text %></a></li>
+    <% }) %>
+  </ul>
+</nav>

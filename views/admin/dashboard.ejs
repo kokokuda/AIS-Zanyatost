@@ -1,0 +1,19 @@
+<%- include('../partials/head', { title }) %>
+<body>
+<header class="topbar topbar-app"><div class="topbar-inner"><div class="brand">АИС «Занятость»<small>Панель администрирования</small></div><div class="user"><%= user.name %> · <a href="/logout">Выйти</a></div></div></header>
+<nav class="nav"><ul><li><a href="#overview" aria-current="page">Обзор системы</a></li><li><a href="#users">Пользователи</a></li><li><a href="#maintenance">Обслуживание</a></li></ul></nav>
+<main class="container-wide">
+  <div class="page-head" id="overview"><div><h1>Администрирование системы</h1><p class="lead">Управление учётными записями и контроль работы АИС.</p></div></div>
+  <section class="section stats"><article class="card stat"><div class="num"><%= stats.Всего || 0 %></div><div class="label">Учётные записи</div></article><article class="card stat"><div class="num"><%= stats.Активные || 0 %></div><div class="label">Активные пользователи</div></article><article class="card stat"><div class="num"><%= stats.Заблокированные || 0 %></div><div class="label">Отключённые записи</div></article></section>
+  <% if (success) { %><p class="success"><%= success==='activated'?'Учётная запись активирована.':'Учётная запись отключена.' %></p><% } %>
+  <% if (error) { %><p class="warn">Не удалось изменить учётную запись. Нельзя отключить собственную учётную запись.</p><% } %>
+  <section class="section card" id="users"><h2>Управление пользователями</h2>
+    <form method="get" action="/admin" class="filters"><div class="field"><label for="search">Поиск пользователя</label><input id="search" name="search" value="<%= filters.search %>" placeholder="ФИО или электронная почта"></div><div class="field"><label for="role">Роль</label><select id="role" name="role"><option value="">Все роли</option><% ['Соискатель','Работодатель','Специалист службы занятости','Аналитик','Администратор'].forEach(r => { %><option value="<%= r %>" <%= filters.role===r?'selected':'' %>><%= r %></option><% }) %></select></div><button class="btn btn-primary btn-inline" type="submit">Найти</button><a class="btn btn-outline btn-inline" href="/admin">Сбросить</a></form>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Пользователь</th><th>Электронная почта</th><th>Роль</th><th>Телефон</th><th>Статус</th><th>Действие</th></tr></thead><tbody>
+    <% users.forEach(u => { %><tr><td><strong><%= u.ФИО %></strong></td><td><%= u.Email || '—' %></td><td><%= u.Роль %></td><td><%= u.Телефон || '—' %></td><td><%= u.Активен ? 'Активна' : 'Отключена' %></td><td><% if (u.Код_пользователя !== user.id || !u.Активен) { %><form method="post" action="/admin/users/<%= u.Код_пользователя %>/active"><input type="hidden" name="active" value="<%= u.Активен ? '0' : '1' %>"><button class="btn <%= u.Активен ? 'btn-outline' : 'btn-primary' %> btn-inline btn-sm" type="submit"><%= u.Активен ? 'Отключить' : 'Активировать' %></button></form><% } else { %><span class="muted">Текущая учётная запись</span><% } %></td></tr><% }) %>
+    <% if (!users.length) { %><tr><td colspan="6">Пользователи не найдены.</td></tr><% } %>
+    </tbody></table></div>
+  </section>
+  <section class="section card" id="maintenance"><h2>Состояние и обслуживание системы</h2><p>Приложение работает на Node.js и использует подключение к SQL Server.</p><p class="muted">Для диагностики подключения и ошибок используйте консоль, в которой запущен сервер.</p><a href="/admin" class="btn btn-outline btn-inline">Обновить данные</a></section>
+</main><%- include('../partials/foot') %>
+</body>

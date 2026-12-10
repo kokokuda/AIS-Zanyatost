@@ -1,0 +1,77 @@
+<%- include('../partials/head', {
+  title,
+  styles: ['/css/responses.css']
+}) %>
+
+<div class="page-layout">
+  <%- include('../partials/nav-jobseeker', { nav, current }) %>
+
+  <main class="page-main">
+    <%- include('../partials/topbar', { title }) %>
+
+    <section class="content">
+      <div class="page-heading">
+        <div>
+          <h1>Мои отклики</h1>
+          <p>Здесь собраны вакансии, на которые вы отправили резюме.</p>
+        </div>
+      </div>
+
+      <div class="responses-summary">
+        <span>Всего отправлено откликов</span>
+        <strong><%= responses.length %></strong>
+      </div>
+
+      <% if (responses.length > 0) { %>
+        <div class="responses-list">
+          <% responses.forEach(response => { %>
+            <article class="response-card">
+              <div class="response-card-top">
+                <div>
+                  <h2><%= response.Должность %></h2>
+                  <p class="response-company"><%= response.Организация %></p>
+                </div>
+                <span class="response-status">Отклик отправлен</span>
+              </div>
+
+              <div class="response-info">
+                <div>
+                  <span>Регион</span>
+                  <strong><%= response.Регион || 'Не указан' %></strong>
+                </div>
+                <div>
+                  <span>Зарплата</span>
+                  <strong>
+                    <%= response.Зарплата !== null
+                      ? Number(response.Зарплата).toLocaleString('ru-RU') + ' ₽'
+                      : 'Не указана' %>
+                  </strong>
+                </div>
+                <div>
+                  <span>Выбранное резюме</span>
+                  <strong><%= response.Резюме_должность %></strong>
+                </div>
+                <div>
+                  <span>Дата отклика</span>
+                  <strong><%= new Date(response.Дата_отклика).toLocaleString('ru-RU') %></strong>
+                </div>
+              </div>
+
+              <% if (response.Статус_вакансии !== 'открыта') { %>
+                <p class="response-note">Вакансия больше не открыта.</p>
+              <% } %>
+            </article>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <h2>Вы пока не откликались на вакансии</h2>
+          <p>Найдите подходящее предложение и отправьте своё резюме работодателю.</p>
+          <a href="/jobseeker/vacancies" class="btn btn-primary">Перейти к вакансиям</a>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</div>
+
+<%- include('../partials/foot') %>

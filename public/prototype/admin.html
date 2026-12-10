@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Администрирование — АИС «Занятость»</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header class="topbar topbar-app">
+    <div class="topbar-inner">
+      <div class="brand">
+        АИС «Занятость»
+        <small>Панель администрирования</small>
+      </div>
+
+      <div class="user">
+        Администратор
+        &nbsp;|&nbsp;
+        <a href="index.html">Выйти</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <ul>
+      <li>
+        <a href="#overview" aria-current="page">Обзор системы</a>
+      </li>
+      <li><a href="#users">Пользователи</a></li>
+      
+      <li><a href="#maintenance">Обслуживание</a></li>
+    </ul>
+  </nav>
+
+  <main class="container-wide">
+
+    <div class="page-head" id="overview">
+      <div>
+        <h1>Администрирование системы</h1>
+        <p class="lead">
+          Управление доступом, настройками и техническим состоянием АИС.
+        </p>
+      </div>
+    </div>
+
+    <!-- Сводные показатели -->
+    <section class="section stats">
+      <div class="card stat">
+        <div class="num">128</div>
+        <div class="label">Учётные записи</div>
+      </div>
+
+      <div class="card stat">
+        <div class="num">5</div>
+        <div class="label">Роли пользователей</div>
+      </div>
+
+      <div class="card stat">
+        <div class="num">Норма</div>
+        <div class="label">Состояние системы</div>
+      </div>
+    </section>
+
+    <!-- Пользователи -->
+    <section class="section card" id="users">
+      <h2>Управление пользователями</h2>
+
+      <p class="lead">
+        Просмотр учётных записей и назначенных ролей.
+      </p>
+
+      <div class="filters">
+        <div class="field">
+          <label for="user-search">Поиск пользователя</label>
+          <input
+            type="text"
+            id="user-search"
+            placeholder="ФИО или электронная почта"
+          >
+        </div>
+
+        <div class="field">
+          <label for="user-role">Роль</label>
+          <select id="user-role">
+            <option value="">Все роли</option>
+            <option>Соискатель</option>
+            <option>Работодатель</option>
+            <option>Специалист ЦЗН</option>
+            <option>Аналитик</option>
+            <option>Администратор</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-primary">
+          Найти
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Пользователь</th>
+              <th>Электронная почта</th>
+              <th>Роль</th>
+              <th>Статус</th>
+              <th>Действие</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Иванов Иван</td>
+              <td>ivanov@example.ru</td>
+              <td>Специалист ЦЗН</td>
+              <td><span class="badge badge-ok">Активна</span></td>
+              <td>
+                <button type="button" class="btn btn-outline btn-sm">
+                  Открыть
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Петрова Анна</td>
+              <td>petrova@example.ru</td>
+              <td>Аналитик</td>
+              <td><span class="badge badge-ok">Активна</span></td>
+              <td>
+                <button type="button" class="btn btn-outline btn-sm">
+                  Открыть
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Сидоров Павел</td>
+              <td>sidorov@example.ru</td>
+              <td>Работодатель</td>
+              <td><span class="badge badge-wait">Ожидает активации</span></td>
+              <td>
+                <button type="button" class="btn btn-outline btn-sm">
+                  Открыть
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="muted">
+        Данные пользователей приведены для демонстрации интерфейса.
+      </p>
+    </section>
+
+    <!-- Техническое обслуживание -->
+    <section class="section card" id="maintenance">
+      <h2>Состояние и обслуживание системы</h2>
+
+      <div class="grid-2">
+        <div>
+          <p class="muted">Состояние приложения</p>
+          <p>
+            <span class="badge badge-ok">Работоспособна</span>
+          </p>
+        </div>
+
+        <div>
+          <p class="muted">Последняя проверка</p>
+          <p><strong>21.10.2026</strong></p>
+        </div>
+
+        <div>
+          <p class="muted">Контроль ошибок</p>
+          <p>Просмотр технических событий и ошибок приложения.</p>
+          <button type="button" class="btn btn-outline btn-inline">
+            Просмотреть журнал
+          </button>
+        </div>
+
+        <div>
+          <p class="muted">Обслуживание</p>
+          <p>Раздел для диагностики и проверки работоспособности.</p>
+          <button type="button" class="btn btn-outline btn-inline">
+            Проверить систему
+          </button>
+        </div>
+      </div>
+
+      <p class="note">
+        Показатели и команды представлены в демонстрационных целях.
+        Реальные проверки и административные операции не выполняются.
+      </p>
+    </section>
+
+  </main>
+
+</body>
+</html>

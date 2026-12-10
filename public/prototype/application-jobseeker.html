@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявление — АИС «Занятость»</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .check { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 10px; }
+    .check input { width: auto; margin-top: 5px; }
+    fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+    legend { font-weight: 600; font-size: .9rem; margin-bottom: 8px; padding: 0; }
+    .field input, .field select { min-height: 44px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar topbar-app">
+    <div class="topbar-inner">
+      <div class="brand">АИС «Занятость»
+        <small>Содействие занятости населения</small>
+      </div>
+      <div class="user">Иванова Мария Сергеевна · <a href="index.html">Выйти</a></div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Разделы кабинета соискателя">
+    <ul>
+      <li><a href="cabinet-jobseeker.html">Кабинет</a></li>
+      <li><a href="resumes.html">Резюме</a></li>
+      <li><a href="vacancies-search.html">Поиск вакансий</a></li>
+      <li><a href="responses-jobseeker.html">Мои отклики</a></li>
+      <li><a href="application-jobseeker.html" aria-current="page">Заявление</a></li>
+      <li><a href="variants-jobseeker.html">Варианты работы</a></li>
+    </ul>
+  </nav>
+
+  <main class="container-wide">
+
+    <h1>Заявление на постановку на учёт</h1>
+    <p class="lead">Подаётся, чтобы получить содействие службы занятости и пособие по безработице. Личные данные подтягиваются из Госуслуг (ЕСИА).</p>
+    <p class="muted">Прототип формы. Если у гражданина уже есть действующее заявление, подача нового недоступна (см. «Кабинет»).</p>
+
+    <section class="card section">
+      <h2>Сведения о гражданине</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="a-fio">ФИО</label>
+          <input type="text" id="a-fio" value="Иванова Мария Сергеевна" readonly>
+          <span class="hint">Заполнено из ЕСИА.</span>
+        </div>
+        <div class="field">
+          <label for="a-birth">Дата рождения</label>
+          <input type="date" id="a-birth" value="1990-05-14" readonly>
+        </div>
+        <div class="field">
+          <label for="a-phone">Телефон</label>
+          <input type="tel" id="a-phone">
+        </div>
+        <div class="field">
+          <label for="a-email">Электронная почта</label>
+          <input type="email" id="a-email">
+        </div>
+      </div>
+    </section>
+
+    <section class="card section">
+      <h2>Образование и последнее место работы</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="a-edu">Образование</label>
+          <select id="a-edu">
+            <option>Среднее общее</option>
+            <option>Среднее профессиональное</option>
+            <option>Высшее</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="a-last-job">Последнее место работы</label>
+          <input type="text" id="a-last-job">
+        </div>
+        <div class="field">
+          <label for="a-last-pos">Последняя должность</label>
+          <input type="text" id="a-last-pos">
+        </div>
+        <div class="field">
+          <label for="a-reason">Причина увольнения</label>
+          <input type="text" id="a-reason">
+        </div>
+      </div>
+    </section>
+
+    <section class="card section">
+      <h2>Справка о среднем заработке</h2>
+      <p class="lead">Справку выдаёт прежний работодатель. В ней указан средний заработок за последние 3 месяца работы, по нему рассчитывается пособие.</p>
+      <fieldset>
+        <legend>Как вы предоставите справку</legend>
+        <label class="check"><input type="radio" name="spravka" checked> Приложу электронную копию (скан или фото)</label>
+        <label class="check"><input type="radio" name="spravka"> Принесу бумажный оригинал в центр занятости</label>
+        <label class="check"><input type="radio" name="spravka"> Справки пока нет</label>
+      </fieldset>
+      <div class="field">
+        <label for="a-file">Файл справки</label>
+        <input type="file" id="a-file" accept=".pdf,.jpg,.jpeg,.png">
+        <span class="hint">Если справки нет, пособие назначается в минимальном размере.</span>
+      </div>
+    </section>
+
+    <section class="card section">
+      <label class="check"><input type="checkbox"> Подтверждаю достоверность сведений. Заведомо ложные сведения — основание для отказа в признании безработным.</label>
+      <button type="button" class="btn btn-primary btn-inline">Подать заявление</button>
+      <span class="hint">Решение принимается не позднее 11 дней со дня подачи заявления.</span>
+    </section>
+
+    <p class="note">Учебный прототип. Все данные вымышлены.</p>
+  </main>
+
+</body>
+</html>

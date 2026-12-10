@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Варианты работы — АИС «Занятость»</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .field input, .field select { min-height: 44px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar topbar-app">
+    <div class="topbar-inner">
+      <div class="brand">АИС «Занятость»
+        <small>Содействие занятости населения</small>
+      </div>
+      <div class="user">Иванова Мария Сергеевна · <a href="index.html">Выйти</a></div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Разделы кабинета соискателя">
+    <ul>
+      <li><a href="cabinet-jobseeker.html">Кабинет</a></li>
+      <li><a href="resumes.html">Резюме</a></li>
+      <li><a href="vacancies-search.html">Поиск вакансий</a></li>
+      <li><a href="responses-jobseeker.html">Мои отклики</a></li>
+      <li><a href="application-jobseeker.html">Заявление</a></li>
+      <li><a href="variants-jobseeker.html" aria-current="page">Варианты работы</a></li>
+    </ul>
+  </nav>
+
+  <main class="container-wide">
+
+    <h1>Варианты работы</h1>
+    <p class="lead">Вакансии, которые предложил специалист службы занятости. По каждой нужно сообщить результат переговоров с работодателем.</p>
+
+    <section class="card section">
+      <h2>Предложенные варианты</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Вакансия</th>
+              <th scope="col">Работодатель</th>
+              <th scope="col">Предложена</th>
+              <th scope="col">Специалист</th>
+              <th scope="col">Результат</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Продавец-консультант</td>
+              <td>ООО «Торговый дом Север»</td>
+              <td>05.10.2026</td>
+              <td class="nowrap">Петров В. В.</td>
+              <td><span class="badge badge-neutral">Отказ работодателя</span></td>
+            </tr>
+            <tr>
+              <td>Оператор склада</td>
+              <td>ООО «Логистик-Плюс»</td>
+              <td>08.10.2026</td>
+              <td class="nowrap">Петров В. В.</td>
+              <td><span class="badge badge-neutral">Отказ работодателя</span></td>
+            </tr>
+            <tr>
+              <td>Мерчандайзер</td>
+              <td>ООО «Фреш-Маркет»</td>
+              <td>17.10.2026</td>
+              <td class="nowrap">Петров В. В.</td>
+              <td><span class="badge badge-wait">Результат не сообщён</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <span class="hint">Ваших отказов от подходящей работы: 0. Отказ работодателя не влияет на право на пособие.</span>
+    </section>
+
+    <section class="card section">
+      <h2>Сообщить результат переговоров</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="v-variant">Вариант работы</label>
+          <select id="v-variant">
+            <option>Мерчандайзер — ООО «Фреш-Маркет»</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="v-outcome">Результат</label>
+          <select id="v-outcome">
+            <option>Приглашён на работу</option>
+            <option>Отказ работодателя</option>
+            <option>Отказ соискателя</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="v-reason">Причина отказа</label>
+        <textarea id="v-reason"></textarea>
+        <span class="hint">Заполняется, если отказал работодатель или отказались вы.</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-inline">Отправить результат</button>
+      <span class="hint">Результат нужно сообщить в установленный срок, иначе выплата пособия может быть приостановлена.</span>
+    </section>
+
+    <p class="note">Учебный прототип. Все данные вымышлены.</p>
+  </main>
+
+</body>
+</html>

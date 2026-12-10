@@ -1,0 +1,10 @@
+<header class="topbar topbar-app">
+  <div class="topbar-inner">
+    <div class="brand">АИС «Занятость»
+      <small>Содействие занятости населения</small>
+    </div>
+    <% if (user) { %>
+    <div class="user"><%= user.name %> · <a href="/logout">Выйти</a></div>
+    <% } %>
+  </div>
+</header>

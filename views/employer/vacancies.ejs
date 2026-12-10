@@ -1,0 +1,69 @@
+<%- include('../partials/head', { title }) %>
+<body>
+  <%- include('../partials/topbar-employer', { profile }) %>
+  <%- include('../partials/nav-employer', { current }) %>
+  <main class="container-wide">
+    <div class="page-head">
+      <div>
+        <h1>Мои вакансии</h1>
+        <p class="lead"><%= profile ? profile.Организация : 'Кабинет работодателя' %></p>
+      </div>
+      <a class="btn btn-primary btn-inline" href="/employer/vacancies/new">Разместить вакансию</a>
+    </div>
+
+    <% if (typeof success !== 'undefined' && success) { %>
+      <p class="form-alert form-alert-success"><%= success %></p>
+    <% } %>
+    <% if (typeof error !== 'undefined' && error) { %>
+      <p class="form-alert form-alert-error"><%= error %></p>
+    <% } %>
+
+    <div class="stats section">
+      <section class="card stat"><div class="num"><%= stats.open %></div><div class="label">Открытые вакансии</div></section>
+      <section class="card stat"><div class="num"><%= stats.closed %></div><div class="label">Закрытые вакансии</div></section>
+      <section class="card stat"><div class="num"><%= stats.responses %></div><div class="label">Всего откликов</div></section>
+    </div>
+
+    <section class="card section">
+      <h2>Список вакансий</h2>
+      <% if (!vacancies.length) { %>
+        <p>Вы ещё не разместили вакансии.</p>
+        <a href="/employer/vacancies/new" class="btn btn-primary btn-inline">Создать первую вакансию</a>
+      <% } else { %>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Должность</th><th>Зарплата</th><th>Статус</th><th>Опубликована</th><th>Откликов</th><th>Действия</th></tr></thead>
+            <tbody>
+              <% vacancies.forEach((v) => { const isOpen = String(v.Статус).toLowerCase() === 'открыта'; %>
+                <tr>
+                  <td><strong><%= v.Должность %></strong><br><span class="muted"><%= v.Регион || 'Регион не указан' %></span></td>
+                  <td><%= v.Зарплата == null ? 'Не указана' : fmtMoney(v.Зарплата) %></td>
+                  <td><span class="badge <%= isOpen ? 'badge-ok' : 'badge-neutral' %>"><%= v.Статус %></span>
+                    <% if (!isOpen && v.Дата_закрытия) { %><br><span class="muted"><%= fmtDate(v.Дата_закрытия) %></span><% } %>
+                  </td>
+                  <td class="nowrap"><%= fmtDate(v.Дата_публикации) %></td>
+                  <td><a href="/employer/responses?vacancyId=<%= v.Код_вакансии %>"><%= v.Количество_откликов %></a></td>
+                  <td>
+                    <div class="employer-actions">
+                      <% if (isOpen) { %>
+                        <a class="btn btn-outline btn-inline btn-sm" href="/employer/vacancies/<%= v.Код_вакансии %>/edit">Изменить</a>
+                        <form method="post" action="/employer/vacancies/<%= v.Код_вакансии %>/close" onsubmit="return confirm('Закрыть эту вакансию?')">
+                          <button class="btn btn-outline btn-inline btn-sm" type="submit">Закрыть</button>
+                        </form>
+                      <% } else { %>
+                        <form method="post" action="/employer/vacancies/<%= v.Код_вакансии %>/reopen" onsubmit="return confirm('Снова открыть эту вакансию?')">
+                          <button class="btn btn-outline btn-inline btn-sm" type="submit">Открыть</button>
+                        </form>
+                      <% } %>
+                    </div>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+      <p class="hint">Вакансии и число откликов отображаются по данным базы SQL Server.</p>
+    </section>
+  </main>
+  <%- include('../partials/foot') %>

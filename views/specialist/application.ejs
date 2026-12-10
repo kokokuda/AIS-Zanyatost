@@ -1,0 +1,324 @@
+<%- include('../partials/head', { title }) %>
+<body>
+<header class="topbar topbar-app"><div class="topbar-inner"><div class="brand">АИС «Занятость»<small>Кабинет специалиста ЦЗН</small></div><div class="user"><%= user.name %> · <a href="/logout">Выйти</a></div></div></header>
+<main class="container-wide specialist-application">
+  <div class="page-head detail-heading">
+    <div><a class="back-link" href="/specialist">← К списку соискателей</a><h1>Заявление № <%= application.Код_заявления %></h1><p class="lead">Полные сведения из заявления и инструменты дальнейшей работы с соискателем.</p></div>
+  </div>
+  <% if (flash) { %><p class="<%= flash.type === 'success' ? 'success' : 'warn' %>" role="status"><%= flash.message %></p><% } %>
+  <section class="card section">
+    <div class="section-title"><h2>Основные сведения</h2><span class="badge badge-info"><%= application.Статус_заявления || 'Статус не указан' %></span></div>
+    <dl class="detail-grid">
+      <div><dt>ФИО</dt><dd><%= application.ФИО || '—' %></dd></div>
+      <div><dt>Дата подачи</dt><dd><%= application.Дата_подачи ? new Date(application.Дата_подачи).toLocaleString('ru-RU') : '—' %></dd></div>
+      <div><dt>Дата регистрации</dt><dd><%= application.Дата_регистрации ? new Date(application.Дата_регистрации).toLocaleString('ru-RU') : '—' %></dd></div>
+      <div><dt>Дата рождения</dt><dd><%= application.Дата_рождения ? new Date(application.Дата_рождения).toLocaleDateString('ru-RU') : '—' %></dd></div>
+      <div><dt>Телефон</dt><dd><%= application.Телефон || '—' %></dd></div>
+      <div><dt>Электронная почта</dt><dd><%= application.Email || '—' %></dd></div>
+      <div><dt>Регион</dt><dd><%= application.Регион || '—' %></dd></div>
+      <div><dt>Предпенсионер</dt><dd><%= application.Предпенсионер ? 'Да' : 'Нет / не указано' %></dd></div>
+      <div><dt>Статус занятости</dt><dd><%= application.Статус_занятости || '—' %></dd></div>
+      <div><dt>Закреплённый специалист</dt><dd><%= application.Специалист || 'Не назначен' %></dd></div>
+    </dl>
+  </section>
+
+  <section class="card section">
+  <h2>Статус предпенсионера</h2>
+
+  <p class="note">
+    Укажите, относится ли соискатель к категории предпенсионеров.
+  </p>
+
+  <form
+    method="post"
+    action="/specialist/applications/<%= application.Код_заявления %>/pre-retirement"
+    class="detail-form pre-retirement-form"
+  >
+    <div class="field">
+      <label for="preRetirement">Статус</label>
+
+      <select id="preRetirement" name="preRetirement" required>
+        <option value="1" <%= application.Предпенсионер ? 'selected' : '' %>>
+          Да
+        </option>
+        <option value="0" <%= !application.Предпенсионер ? 'selected' : '' %>>
+          Нет
+        </option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary btn-inline" type="submit">
+      Сохранить статус  
+    </button>
+  </form>
+</section>
+
+  <section class="card section">
+    <h2>Сведения из заявления</h2>
+    <dl class="detail-grid detail-grid-wide">
+      <div><dt>Образование</dt><dd><%= application.Образование || 'Не указано' %></dd></div>
+      <div><dt>Последнее место работы</dt><dd><%= application.Последнее_место_работы || 'Не указано' %></dd></div>
+      <div><dt>Последняя должность</dt><dd><%= application.Последняя_должность || 'Не указана' %></dd></div>
+      <div><dt>Причина увольнения</dt><dd><%= application.Причина_увольнения || 'Не указана' %></dd></div>
+      <div class="detail-span"><dt>Результат профилирования</dt><dd class="pre-wrap"><%= application.Результат_профилирования || 'Не заполнен' %></dd></div>
+      <div class="detail-span"><dt>Индивидуальный план</dt><dd class="pre-wrap"><%= application.Индивидуальный_план || 'Не сформирован' %></dd></div>
+      <div><dt>Срок предложения работы</dt><dd><%= application.Срок_предложения ? new Date(application.Срок_предложения).toLocaleDateString('ru-RU') : '—' %></dd></div>
+      <div><dt>Срок принятия решения</dt><dd><%= application.Срок_решения ? new Date(application.Срок_решения).toLocaleDateString('ru-RU') : '—' %></dd></div>
+      <div class="detail-span"><dt>Причина отказа</dt><dd class="pre-wrap"><%= application.Причина_отказа || '—' %></dd></div>
+    </dl>
+  </section>
+  <section class="card section">
+    <h2>Паспортные данные</h2>
+    <dl class="detail-grid detail-grid-wide">
+      <div><dt>Серия паспорта</dt><dd><%= application.Паспорт_серия || 'Не указана' %></dd></div>
+      <div><dt>Номер паспорта</dt><dd><%= application.Паспорт_номер || 'Не указан' %></dd></div>
+      <div><dt>Дата выдачи</dt><dd><%= application.Паспорт_дата_выдачи ? new Date(application.Паспорт_дата_выдачи).toLocaleDateString('ru-RU') : '—' %></dd></div>
+      <div><dt>Код подразделения</dt><dd><%= application.Паспорт_код_подразделения || '—' %></dd></div>
+      <div class="detail-span"><dt>Кем выдан</dt><dd class="pre-wrap"><%= application.Паспорт_кем_выдан || 'Не указано' %></dd></div>
+    </dl>
+    <p class="hint">Паспортные данные предназначены для работы службы занятости и не выводятся в кабинете работодателя.</p>
+  </section>
+  <section class="card section">
+    <h2>Изменить статус занятости</h2>
+    <form method="post" action="/specialist/jobseekers/<%= application.Код_пользователя %>/status" class="detail-form">
+      <input
+  type="hidden"
+  name="applicationId"
+  value="<%= application.Код_заявления %>"
+>
+      <input type="hidden" name="returnTo" value="detail">
+      <div class="field"><label for="status">Статус</label><select id="status" name="status"><% ['В поиске работы','Зарегистрирован для поиска подходящей работы','Признан безработным','Трудоустроен','Снят с учёта','Отказано в признании безработным'].forEach(st => { %><option value="<%= st %>" <%= st === application.Статус_занятости ? 'selected' : '' %>><%= st %></option><% }) %></select></div>
+      <div class="field"><label for="reason">Причина или комментарий</label><input id="reason" name="reason" maxlength="500" placeholder="Для отказа обязательна"></div>
+      <button class="btn btn-primary btn-inline" type="submit">Сохранить статус</button>
+    </form>
+  </section>
+  <section class="card section">
+    <h2>Предложить вакансию</h2>
+    <% if (application.Код_специалиста && application.Код_специалиста !== user.id) { %><p class="note">Заявление закреплено за другим специалистом. Предлагать вакансии может только назначенный специалист.</p>
+    <% } else if (!application.Код_специалиста) { %><p class="note">Сначала закрепите заявление за собой на основной странице.</p><a class="btn btn-outline btn-inline" href="/specialist">Вернуться к списку</a>
+    <% } else { %>
+      <form method="post" action="/specialist/applications/<%= application.Код_заявления %>/offers" class="detail-form">
+        <input type="hidden" name="returnTo" value="detail">
+        <div class="field"><label for="vacancyId">Открытая вакансия</label><select id="vacancyId" name="vacancyId" required><option value="">Выберите вакансию</option><% vacancies.forEach(v => { %><option value="<%= v.Код_вакансии %>"><%= v.Должность %> — <%= v.Организация %><%= v.Регион ? ' (' + v.Регион + ')' : '' %></option><% }) %></select></div>
+        <button class="btn btn-primary btn-inline" type="submit" <%= vacancies.length ? '' : 'disabled' %>>Предложить вакансию</button>
+      </form>
+    <% } %>
+  </section>
+
+
+<section class="card section">
+  <h2>Направление на обучение</h2>
+
+  <p class="note">
+    Здесь отображаются направления на обучение, созданные специалистом,
+    ответы соискателя и результаты обучения.
+  </p>
+
+  <% if (trainings && trainings.length) { %>
+    <div class="training-list">
+      <% trainings.forEach(item => { %>
+        <div class="training-item">
+          <h3><%= item.Организация %></h3>
+
+          <p>
+            <strong>Программа:</strong>
+            <%= item.Программа %>
+          </p>
+
+          <p>
+            <strong>Дата направления:</strong>
+            <%= item.Дата_направления
+              ? new Date(item.Дата_направления).toLocaleDateString('ru-RU')
+              : '—' %>
+          </p>
+
+          <p>
+            <strong>Ответ соискателя:</strong>
+            <%= item.Статус_согласования || 'Ожидает ответа' %>
+          </p>
+
+          <% if (item.Дата_ответа) { %>
+            <p>
+              <strong>Дата ответа:</strong>
+              <%= new Date(item.Дата_ответа).toLocaleDateString('ru-RU') %>
+            </p>
+          <% } %>
+
+          <% if (item.Результат) { %>
+            <p>
+              <strong>Результат обучения:</strong>
+              <%= item.Результат %>
+            </p>
+
+            <p>
+              <strong>Дата завершения:</strong>
+              <%= item.Дата_завершения
+                ? new Date(item.Дата_завершения).toLocaleDateString('ru-RU')
+                : '—' %>
+            </p>
+
+          <% } else if (item.Статус_согласования === 'Принято') { %>
+
+            <% if (application.Код_специалиста === user.id) { %>
+              <form
+                method="post"
+                action="/specialist/training/<%= item.Код_направления %>/result"
+                class="detail-form"
+              >
+                <input
+                  type="hidden"
+                  name="applicationId"
+                  value="<%= application.Код_заявления %>"
+                >
+
+                <div class="field">
+                  <label for="result-<%= item.Код_направления %>">
+                    Результат обучения
+                  </label>
+
+                  <select
+                    id="result-<%= item.Код_направления %>"
+                    name="result"
+                    required
+                  >
+                    <option value="">Выберите результат</option>
+                    <option value="обучение пройдено">
+                      Обучение пройдено
+                    </option>
+                    <option value="обучение прервано">
+                      Обучение прервано
+                    </option>
+                  </select>
+                </div>
+
+                <button class="btn btn-primary btn-inline" type="submit">
+                  Сохранить результат
+                </button>
+              </form>
+            <% } %>
+
+          <% } %>
+        </div>
+      <% }) %>
+    </div>
+
+  <% } else { %>
+    <p class="note">Направлений на обучение пока нет.</p>
+  <% } %>
+
+  <% if (application.Код_специалиста && application.Код_специалиста !== user.id) { %>
+
+    <p class="note">
+      Заявление закреплено за другим специалистом.
+      Создать направление может только назначенный специалист.
+    </p>
+
+  <% } else if (!application.Код_специалиста) { %>
+
+    <p class="note">
+      Сначала закрепите заявление за собой на основной странице.
+    </p>
+
+  <% } else { %>
+
+    <h3>Создать новое направление</h3>
+
+    <form
+      method="post"
+      action="/specialist/applications/<%= application.Код_заявления %>/training"
+      class="detail-form"
+    >
+      <div class="field">
+        <label for="organizationId">Образовательная организация</label>
+
+        <select id="organizationId" name="organizationId" required>
+          <option value="">Выберите организацию</option>
+
+          <% organizations.forEach(org => { %>
+            <option value="<%= org.Код_организации %>">
+              <%= org.Наименование %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="program">Программа обучения</label>
+
+        <input
+          type="text"
+          id="program"
+          name="program"
+          maxlength="200"
+          placeholder="Например, Бухгалтерский учёт"
+          required
+        >
+      </div>
+
+      <button
+        class="btn btn-primary btn-inline"
+        type="submit"
+        <%= organizations.length ? '' : 'disabled' %>
+      >
+        Создать направление
+      </button>
+    </form>
+
+    <% if (!organizations.length) { %>
+      <p class="note">
+        В справочнике пока нет образовательных организаций.
+      </p>
+    <% } %>
+
+  <% } %>
+</section>
+
+
+
+  <section class="card section">
+    <h2>Пособие по безработице</h2>
+    <% if (benefit) { %><p class="benefit-current">Текущие данные: <strong><%= benefit.Ежемесячная_сумма %> ₽ в месяц</strong>, период <%= benefit.Дата_начала ? new Date(benefit.Дата_начала).toLocaleDateString('ru-RU') : '—' %> — <%= benefit.Дата_окончания ? new Date(benefit.Дата_окончания).toLocaleDateString('ru-RU') : '—' %>, статус: <strong><%= benefit.Статус || '—' %></strong>.</p><% } else { %><p class="note">Пособие пока не назначено.</p><% } %>
+    <form method="post" action="/specialist/applications/<%= application.Код_заявления %>/benefit" class="detail-form benefit-form">
+      <div class="field"><label for="amount">Ежемесячная сумма, ₽</label><input id="amount" name="amount" type="number" min="0" max="1000000" step="0.01" required value="<%= benefit ? benefit.Ежемесячная_сумма : '' %>"></div>
+      <div class="field"><label for="startDate">Дата начала</label><input id="startDate" name="startDate" type="date" required value="<%= benefit && benefit.Дата_начала ? new Date(benefit.Дата_начала).toISOString().slice(0,10) : '' %>"></div>
+      <div class="field"><label for="endDate">Дата окончания</label><input id="endDate" name="endDate" type="date" required value="<%= benefit && benefit.Дата_окончания ? new Date(benefit.Дата_окончания).toISOString().slice(0,10) : '' %>"></div>
+      <div class="field"><label for="benefitStatus">Статус пособия</label><select id="benefitStatus" name="status"><% ['назначено','приостановлено','прекращено'].forEach(st => { %><option value="<%= st %>" <%= benefit && benefit.Статус === st ? 'selected' : '' %>><%= st %></option><% }) %></select></div>
+      <button class="btn btn-primary btn-inline" type="submit">Сохранить пособие</button>
+    </form>
+    <p class="note">Проверьте правовые основания и фактические суммы перед сохранением: это учебный прототип.</p>
+  </section>
+</main>
+<style>
+.specialist-application{width:calc(100% - 40px);max-width:1500px;margin:28px auto;padding:0 12px}.detail-heading{align-items:flex-start}.back-link{display:inline-block;margin-bottom:12px;color:var(--blue);text-decoration:none}.specialist-application .section{margin-bottom:20px;padding:24px}.specialist-application h2{margin:0 0 18px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:16px}.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;margin:0}.detail-grid>div{min-width:0}.detail-grid dt{font-size:.84rem;color:var(--muted);margin-bottom:5px}.detail-grid dd{margin:0;overflow-wrap:anywhere}.detail-grid-wide{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-span{grid-column:1/-1}.pre-wrap{white-space:pre-wrap}
+.detail-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.detail-form .btn {
+  align-self: end;
+  min-height: 42px;
+  margin: 0;
+}
+.detail-form .field{min-width:0}
+.detail-form input,
+.detail-form select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font: inherit;
+}
+
+
+.benefit-form{grid-template-columns:repeat(4,minmax(0,1fr))}.benefit-current{line-height:1.7}.specialist-application .note{margin-top:12px}.specialist-application .btn{white-space:normal}
+@media(max-width:900px){.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-form,.benefit-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.specialist-application{width:100%;padding:0 12px}.detail-grid,.detail-grid-wide,.detail-form,.benefit-form{grid-template-columns:1fr}.specialist-application .section{padding:16px}.detail-span{grid-column:auto}.section-title{align-items:flex-start;flex-direction:column}}
+</style>
+<%- include('../partials/foot') %>
+</body>

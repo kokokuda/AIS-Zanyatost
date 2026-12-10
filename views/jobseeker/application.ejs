@@ -1,0 +1,74 @@
+<%- include('../partials/head', { title }) %>
+<div class="page-layout">
+  <%- include('../partials/nav-jobseeker', { nav, current }) %>
+  <main class="page-main">
+    <%- include('../partials/topbar', { title }) %>
+    <section class="content-section">
+      <h1>Заявление на постановку на учёт</h1>
+      <p class="lead">Укажите сведения об образовании и последнем месте работы. После подачи заявление будет рассмотрено специалистом службы занятости.</p>
+      <% if (flash) { %><div class="form-alert <%= flash.type === 'success' ? 'form-alert-success' : 'form-alert-error' %>"><%= flash.message %></div><% } %>
+      <% if (application) { %>
+        <article class="resume-card">
+          <h2>Последнее заявление</h2>
+          <p><strong>Дата подачи:</strong> <%= fmtDate(application.Дата_подачи) %></p>
+          <p><strong>Статус:</strong> <span class="badge <%= applicationBadge(application.Статус) %>"><%= capFirst(application.Статус) %></span></p>
+          <% if (application.Путь_к_справке) { %><p><strong>Справка о среднем заработке:</strong> <a href="<%= application.Путь_к_справке %>" target="_blank" rel="noopener">Открыть загруженный файл</a></p><% } %>
+          <% if (application.Причина_отказа) { %><p><strong>Причина отказа:</strong> <%= application.Причина_отказа %></p><% } %>
+        </article>
+      <% } %>
+      <% if (hasActive) { %>
+        <div class="empty-state"><h2>Новое заявление пока недоступно</h2><p>У вас уже есть действующее заявление. Дождитесь решения службы занятости.</p><a class="btn btn-primary" href="/jobseeker">Вернуться в кабинет</a></div>
+      <% } else { %>
+        <form class="application-form" action="/jobseeker/application" method="POST" enctype="multipart/form-data">
+          <section class="resume-card">
+            <h2>Сведения о гражданине</h2>
+            <p><strong>ФИО:</strong> <%= user.name || user.fio || 'Данные профиля' %></p>
+            <p class="hint">Авторизация через Госуслуги в учебном проекте имитируется.</p>
+          </section>
+          <section class="resume-card">
+            <h2>Паспортные данные</h2>
+            <p class="hint">Данные доступны соискателю и уполномоченному специалисту службы занятости. Работодателям они не отображаются.</p>
+            <div class="passport-grid">
+              <div><label for="passportSeries">Серия паспорта *</label><input id="passportSeries" name="passportSeries" inputmode="numeric" pattern="\d{4}" minlength="4" maxlength="4" placeholder="0000" required></div>
+              <div><label for="passportNumber">Номер паспорта *</label><input id="passportNumber" name="passportNumber" inputmode="numeric" pattern="\d{6}" minlength="6" maxlength="6" placeholder="000000" required></div>
+              <div><label for="passportIssueDate">Дата выдачи *</label><input id="passportIssueDate" name="passportIssueDate" type="date" max="<%= new Date().toISOString().slice(0,10) %>" required></div>
+              <div><label for="passportDivisionCode">Код подразделения *</label><input id="passportDivisionCode" name="passportDivisionCode" inputmode="numeric" pattern="\d{3}-\d{3}" placeholder="000-000" maxlength="7" required></div>
+              <div class="passport-full"><label for="passportIssuedBy">Кем выдан *</label><input id="passportIssuedBy" name="passportIssuedBy" maxlength="500" required></div>
+            </div>
+          </section>
+          <section class="resume-card">
+            <h2>Образование и последнее место работы</h2>
+            <label for="education">Образование *</label>
+            <select id="education" name="education" required>
+              <option value="">Выберите образование</option>
+              <% ['Основное общее','Среднее общее','Среднее профессиональное','Высшее','Незаконченное высшее'].forEach((item) => { %><option value="<%= item %>"><%= item %></option><% }) %>
+            </select>
+            <label for="lastJob">Последнее место работы</label>
+            <input id="lastJob" name="lastJob" type="text" maxlength="200" placeholder="Например, ООО «Торгсервис»">
+            <label for="lastPosition">Последняя должность</label>
+            <input id="lastPosition" name="lastPosition" type="text" maxlength="150" placeholder="Например, продавец-консультант">
+            <label for="reason">Причина увольнения</label>
+            <input id="reason" name="reason" type="text" maxlength="300" placeholder="Например, сокращение штата">
+          </section>
+          <section class="resume-card">
+            <h2>Справка о среднем заработке</h2>
+            <label for="certificateFile">Загрузить справку</label>
+            <input id="certificateFile" name="certificateFile" type="file" accept=".pdf,.doc,.docx">
+            <p class="hint">Допустимые форматы: PDF, DOC, DOCX. Максимальный размер — 5 МБ. Загрузка необязательна.</p>
+            <% if (application && application.Путь_к_справке) { %><p><a href="<%= application.Путь_к_справке %>" target="_blank" rel="noopener">Открыть ранее загруженную справку</a></p><% } %>
+          </section>
+          <section class="resume-card">
+            <label class="confirm-label"><input type="checkbox" name="confirm" value="yes" required> Подтверждаю достоверность указанных сведений.</label>
+            <button type="submit" class="btn btn-primary">Подать заявление</button>
+            <a class="btn btn-secondary" href="/jobseeker">Отмена</a>
+            <p class="hint">Подача заявления не означает автоматического признания безработным или назначения пособия.</p>
+          </section>
+        </form>
+      <% } %>
+    </section>
+  </main>
+</div>
+<style>
+.content-section{max-width:1000px;margin:0 auto;padding:24px}.application-form{display:grid;gap:18px}.application-form .resume-card{display:grid;gap:12px}.application-form input[type=text],.application-form input[type=file],.application-form select{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font:inherit}.application-form label{font-weight:600}.passport-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.passport-full{grid-column:1/-1}.passport-grid input{width:100%;box-sizing:border-box;padding:11px;border:1px solid #d1d5db;border-radius:8px;font:inherit}@media(max-width:600px){.passport-grid{grid-template-columns:1fr}.passport-full{grid-column:auto}}.application-form label input{width:auto}.confirm-label{display:flex;gap:10px;align-items:flex-start}.form-alert{padding:14px 16px;border-radius:8px;margin:16px 0}.form-alert-success{background:#e7f7ed;color:#17653a}.form-alert-error{background:#fff0f0;color:#982525}
+</style>
+<%- include('../partials/foot') %>

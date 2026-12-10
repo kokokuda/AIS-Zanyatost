@@ -1,0 +1,30 @@
+<%- include('partials/head', { title: title, styles: ['/css/login.css'] }) %>
+<body>
+<header class="topbar">
+  <div class="brand">Госуслуги (имитация ЕСИА)
+    <small>Учебная версия: настоящая ЕСИА недоступна</small>
+  </div>
+</header>
+<main class="container">
+  <div class="card">
+    <h1>Выберите учётную запись</h1>
+    <p class="lead">В реальной системе здесь пользователь вводит логин и пароль Госуслуг. В учебной версии достаточно выбрать запись.</p>
+    <% if (accounts.length === 0) { %>
+    <p>Учётных записей этой роли нет.</p>
+    <% } else { %>
+    <ul class="accounts">
+      <% accounts.forEach((a) => { %>
+      <li>
+        <span><strong><%= a.ФИО %></strong><br><span class="muted"><%= a.Код_ЕСИА %></span></span>
+        <form action="/esia/login" method="post">
+          <input type="hidden" name="userId" value="<%= a.Код_пользователя %>">
+          <button type="submit" class="btn btn-outline btn-inline btn-sm">Войти</button>
+        </form>
+      </li>
+      <% }) %>
+    </ul>
+    <% } %>
+    <p style="margin: 18px 0 0;"><a class="back" href="/">← Назад ко входу</a></p>
+  </div>
+</main>
+<%- include('partials/foot') %>

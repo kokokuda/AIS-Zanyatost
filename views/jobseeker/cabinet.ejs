@@ -1,0 +1,290 @@
+
+<%- include('../partials/head', { title: title }) %>
+<body>
+<%- include('../partials/topbar') %>
+<%- include('../partials/nav-jobseeker', { current: '/jobseeker' }) %>
+
+<main class="container-wide">
+  <h1>Личный кабинет</h1>
+
+  <% if (flash) { %>
+    <section class="card section">
+      <p>
+        <span class="badge <%= flash.type === 'success' ? 'badge-success' : 'badge-info' %>">
+          <%= flash.type === 'success' ? 'Успешно' : 'Ошибка' %>
+        </span>
+        <%= flash.message %>
+      </p>
+    </section>
+  <% } %>
+
+  <section class="card section">
+    <h2>Мой статус</h2>
+    <p>
+      <span class="badge badge-info">
+        <%= employmentStatus || 'В поиске работы' %>
+      </span>
+    </p>
+    <span class="hint">Статус обновляется специалистом центра занятости.</span>
+  </section>
+
+  <div class="grid-2 section">
+
+    <!-- Заявление на постановку на учёт -->
+    <section class="card">
+      <h2>Заявление на постановку на учёт</h2>
+
+      <% if (application) { %>
+        <dl class="kv">
+          <dt>Статус</dt>
+          <dd>
+            <span class="badge <%= applicationBadge(application.Статус) %>">
+              <%= capFirst(application.Статус) %>
+            </span>
+          </dd>
+
+          <dt>Дата подачи</dt>
+          <dd><%= fmtDate(application.Дата_подачи) %></dd>
+
+          <dt>Дата регистрации</dt>
+          <dd><%= fmtDate(application.Дата_регистрации) %></dd>
+
+          <dt>Специалист</dt>
+          <dd><%= application.Специалист ? shortName(application.Специалист) : 'не назначен' %></dd>
+        </dl>
+
+        <% if (application.Причина_отказа) { %>
+          <span class="hint">Причина отказа: <%= application.Причина_отказа %></span>
+        <% } %>
+      <% } else { %>
+        <p class="lead">У вас пока нет заявления на постановку на учёт.</p>
+      <% } %>
+
+      <p style="margin: 16px 0 0;">
+        <% if (hasActive) { %>
+          <button type="button" class="btn btn-primary btn-inline" disabled>
+            Подать заявление
+          </button>
+        <% } else { %>
+          <a class="btn btn-primary btn-inline" href="/jobseeker/application">
+            Подать заявление
+          </a>
+        <% } %>
+      </p>
+
+      <% if (hasActive) { %>
+        <span class="hint">У вас уже есть действующее заявление.</span>
+      <% } %>
+    </section>
+
+    <!-- Пособие -->
+    <section class="card">
+      <h2>Пособие по безработице</h2>
+
+      <% if (benefit) { %>
+        <dl class="kv">
+          <dt>Статус</dt>
+          <dd>
+            <span class="badge <%= benefitBadge(benefit.Статус) %>">
+              <%= capFirst(benefit.Статус) %>
+            </span>
+          </dd>
+
+          <dt>Размер в месяц</dt>
+          <dd><%= fmtMoney(benefit.Ежемесячная_сумма) %></dd>
+
+          <dt>Период выплаты</dt>
+          <dd>
+            <%= fmtDate(benefit.Дата_начала) %> —
+            <%= fmtDate(benefit.Дата_окончания) %>
+          </dd>
+
+          <% if (certificate) { %>
+            <dt>Справка о заработке</dt>
+            <dd>
+              принята, № <%= certificate.Номер_справки %>
+              от <%= fmtDate(certificate.Дата_выдачи) %>
+            </dd>
+          <% } %>
+        </dl>
+
+        <span class="hint">
+          Размер рассчитан по справке о среднем заработке за последние 3 месяца работы.
+        </span>
+      <% } else { %>
+        <p class="lead">Пособие не назначено.</p>
+        <span class="hint">
+          Назначение возможно после присвоения статуса «Безработный».
+        </span>
+      <% } %>
+    </section>
+
+  </div>
+
+  <% if (jobOffers.length) { %>
+    <!-- Варианты работы -->
+    <section class="card section">
+      <h2>Варианты работы от службы занятости</h2>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Вакансия</th>
+              <th scope="col">Работодатель</th>
+              <th scope="col">Предложена</th>
+              <th scope="col">Результат</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <% jobOffers.forEach((o) => { %>
+              <tr>
+                <td><%= o.Должность %></td>
+                <td><%= o.Организация %></td>
+                <td><%= fmtDate(o.Дата_предложения) %></td>
+                <td>
+                  <span class="badge <%= outcomeBadge(o.Исход) %>">
+                    <%= o.Исход ? capFirst(o.Исход) : 'Результат не сообщён' %>
+                  </span>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <span class="hint">Отказ работодателя не влияет на право на пособие.</span>
+
+      <p style="margin: 14px 0 0;">
+        <a class="btn btn-outline btn-inline" href="/jobseeker/variants">
+          Все варианты работы
+        </a>
+      </p>
+    </section>
+  <% } %>
+
+  <!-- Направления на обучение -->
+  <%
+    const pendingReferrals = referrals.filter(
+      t => t.Статус_согласования === 'Ожидает ответа'
+    );
+
+    const acceptedReferrals = referrals.filter(
+      t => t.Статус_согласования === 'Принято'
+    );
+
+    const rejectedReferrals = referrals.filter(
+      t => t.Статус_согласования === 'Отклонено'
+    );
+  %>
+
+  <% if (referrals.length) { %>
+    <section class="card section">
+      <h2>Направления на обучение</h2>
+
+      <!-- Ожидающие ответа -->
+      <% if (pendingReferrals.length) { %>
+        <h3>Ожидают моего ответа</h3>
+
+        <% pendingReferrals.forEach((t) => { %>
+          <div class="card section">
+            <h3><%= t.Организация %></h3>
+
+            <dl class="kv">
+              <dt>Программа</dt>
+              <dd><%= t.Программа %></dd>
+
+              <dt>Дата направления</dt>
+              <dd><%= fmtDate(t.Дата_направления) %></dd>
+            </dl>
+
+            <span class="badge badge-info">Ожидает ответа</span>
+
+            <div class="actions">
+              <form method="post" action="/jobseeker/training/<%= t.Код_направления %>/respond">
+                <input type="hidden" name="decision" value="Принято">
+                <button type="submit" class="btn btn-primary btn-inline">
+                  Принять
+                </button>
+              </form>
+
+              <form method="post" action="/jobseeker/training/<%= t.Код_направления %>/respond">
+                <input type="hidden" name="decision" value="Отклонено">
+                <button type="submit" class="btn btn-outline btn-inline">
+                  Отклонить
+                </button>
+              </form>
+            </div>
+          </div>
+        <% }) %>
+      <% } %>
+
+      <!-- Принятые направления -->
+      <% if (acceptedReferrals.length) { %>
+        <h3>Принятые направления</h3>
+
+        <% acceptedReferrals.forEach((t) => { %>
+          <div class="card section">
+            <h3><%= t.Организация %></h3>
+
+            <dl class="kv">
+              <dt>Программа</dt>
+              <dd><%= t.Программа %></dd>
+
+              <dt>Дата направления</dt>
+              <dd><%= fmtDate(t.Дата_направления) %></dd>
+
+              <dt>Статус предложения</dt>
+              <dd>
+                <span class="badge badge-success">Принято</span>
+              </dd>
+
+              <dt>Результат обучения</dt>
+              <dd>
+                <span class="badge <%= trainingBadge(t.Результат) %>">
+                  <%= t.Результат ? capFirst(t.Результат) : 'Обучение в процессе' %>
+                </span>
+              </dd>
+            </dl>
+
+            <% if (t.Дата_ответа) { %>
+              <span class="hint">Ответ дан: <%= fmtDate(t.Дата_ответа) %></span>
+            <% } %>
+          </div>
+        <% }) %>
+      <% } %>
+
+      <!-- Отклонённые предложения -->
+      <% if (rejectedReferrals.length) { %>
+        <details class="section">
+          <summary>
+            Отклонённые предложения (<%= rejectedReferrals.length %>)
+          </summary>
+
+          <% rejectedReferrals.forEach((t) => { %>
+            <div class="section">
+              <p><strong><%= t.Организация %></strong></p>
+              <p>Программа: <%= t.Программа %></p>
+
+              <span class="badge badge-danger">Отклонено</span>
+
+              <% if (t.Дата_ответа) { %>
+                <p class="hint">
+                  Ответ дан: <%= fmtDate(t.Дата_ответа) %>
+                </p>
+              <% } %>
+            </div>
+          <% }) %>
+        </details>
+      <% } %>
+
+    </section>
+  <% } %>
+
+  <p class="note">Учебный прототип. Все данные вымышлены.</p>
+</main>
+
+<%- include('../partials/foot') %>
+</body>
+</html>

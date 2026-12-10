@@ -1,0 +1,33 @@
+<%- include('partials/head', { title, styles: ['/css/login.css'] }) %>
+<body>
+<header class="topbar"><div class="brand">АИС «Занятость»<small>Содействие занятости населения</small></div></header>
+<main class="container"><div class="card register-card">
+  <a class="back-link" href="/">← Вернуться ко входу</a>
+  <h1>Регистрация</h1>
+  <div class="register-roles">
+    <a class="btn <%= role === 'seeker' ? 'btn-primary' : 'btn-outline' %>" href="/register?role=seeker">Соискатель</a>
+    <a class="btn <%= role === 'employer' ? 'btn-primary' : 'btn-outline' %>" href="/register?role=employer">Работодатель</a>
+  </div>
+  <% if (error) { %><p class="warn" role="alert"><%= error %></p><% } %>
+  <form action="/register" method="post" class="register-form">
+    <input type="hidden" name="role" value="<%= role %>">
+    <div class="field"><label for="fio">ФИО контактного лица *</label><input id="fio" name="fio" value="<%= values.fio || '' %>" autocomplete="name" maxlength="200" required></div>
+    <% if (role === 'seeker') { %>
+      <div class="field"><label for="birthDate">Дата рождения *</label><input id="birthDate" name="birthDate" type="date" value="<%= values.birthDate || '' %>" max="<%= new Date().toISOString().slice(0,10) %>" required></div>
+      <div class="field"><label for="region">Регион проживания *</label><input id="region" name="region" value="<%= values.region || '' %>" maxlength="100" autocomplete="address-level1" required></div>
+    <% } else { %>
+      <div class="field"><label for="organization">Название организации / ИП *</label><input id="organization" name="organization" value="<%= values.organization || '' %>" maxlength="200" required></div>
+      <div class="field"><label for="inn">ИНН организации / ИП *</label><input id="inn" name="inn" value="<%= values.inn || '' %>" inputmode="numeric" minlength="10" maxlength="12" pattern="(\d{10}|\d{12})" required><small>10 цифр для организации или 12 цифр для индивидуального предпринимателя.</small></div>
+    <% } %>
+    <div class="field"><label for="phone">Телефон *</label><input id="phone" name="phone" type="tel" value="<%= values.phone || '' %>" autocomplete="tel" maxlength="30" placeholder="+7 900 000-00-00" required></div>
+    <div class="field"><label for="email">Электронная почта *</label><input id="email" name="email" type="email" value="<%= values.email || '' %>" autocomplete="email" maxlength="100" required></div>
+    <div class="field"><label for="password">Пароль *</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><small>Не менее 8 символов, обязательно буквы и цифры.</small></div>
+    <div class="field"><label for="passwordConfirm">Повторите пароль *</label><input id="passwordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></div>
+    <button type="submit" class="btn btn-primary">Создать аккаунт</button>
+  </form>
+  <p class="note">Регистрация создаёт учётную запись в учебной системе. Подтверждение email пока не используется.</p>
+</div></main>
+<style>
+.register-card{max-width:620px;margin:28px auto}.register-roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.register-form{display:grid;gap:14px}.register-form .field{display:grid;gap:6px}.register-form input{box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font:inherit}.register-form small{color:var(--muted);font-size:.85rem}.register-link{text-align:center;margin:16px 0 0}.register-link a{font-weight:600;color:var(--blue)}
+</style>
+<%- include('partials/foot') %>

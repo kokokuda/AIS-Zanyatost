@@ -1,0 +1,30 @@
+<%- include('../partials/head', { title }) %>
+<body>
+<header class="topbar topbar-app"><div class="topbar-inner"><div class="brand">АИС «Занятость»<small>Аналитика и отчётность</small></div><div class="user"><%= user.name %> · <a href="/logout">Выйти</a></div></div></header>
+<main class="container-wide">
+  <div class="page-head"><div><h1>Аналитика и отчётность</h1><p class="lead">Анализ показателей рынка труда и формирование отчётов по данным SQL Server.</p></div></div>
+  <section class="section stats">
+    <article class="card stat"><div class="label">Активные вакансии</div><div class="num"><%= summary.АктивныеВакансии || 0 %></div></article>
+    <article class="card stat"><div class="label">Соискатели</div><div class="num"><%= summary.Соискатели || 0 %></div></article>
+    <article class="card stat"><div class="label">Трудоустроено</div><div class="num"><%= summary.Трудоустроено || 0 %></div></article>
+  </section>
+  <section class="section card"><h2>Формирование отчёта</h2>
+    <form method="get" action="/analyst">
+      <div class="grid-2">
+        <div class="field"><label for="type">Тип отчёта</label><select id="type" name="type"><option value="employment" <%= filters.type==='employment'?'selected':'' %>>Статистика трудоустройства</option><option value="vacancies" <%= filters.type==='vacancies'?'selected':'' %>>Анализ вакансий</option><option value="jobseekers" <%= filters.type==='jobseekers'?'selected':'' %>>Статистика соискателей</option><option value="salary" <%= filters.type==='salary'?'selected':'' %>>Анализ заработной платы</option></select></div>
+        <div class="field"><label for="region">Регион</label><select id="region" name="region"><option value="">Все регионы</option><% regions.forEach(r => { %><option value="<%= r %>" <%= filters.region===r?'selected':'' %>><%= r %></option><% }) %></select></div>
+        <div class="field"><label for="from">Начало периода</label><input id="from" type="date" name="from" value="<%= filters.from %>"></div>
+        <div class="field"><label for="to">Конец периода</label><input id="to" type="date" name="to" value="<%= filters.to %>"></div>
+      </div>
+      <button class="btn btn-primary btn-inline" type="submit">Сформировать отчёт</button>
+      <a class="btn btn-outline btn-inline" href="/analyst">Сбросить</a>
+    </form>
+  </section>
+  <section class="section card"><div class="page-head"><h2>Результаты отчёта</h2><button class="btn btn-outline btn-inline" type="button" onclick="window.print()">Печать</button></div>
+    <div class="table-wrap"><table class="table"><thead><tr><% if (report.length) { Object.keys(report[0]).forEach(k => { %><th><%= k %></th><% }); } else { %><th>Результаты</th><% } %></tr></thead><tbody>
+      <% if (report.length) { report.forEach(row => { %><tr><% Object.values(row).forEach(value => { %><td><%= value == null ? '—' : (typeof value === 'number' ? Number(value).toLocaleString('ru-RU',{maximumFractionDigits:2}) : value) %></td><% }); %></tr><% }); } else { %><tr><td>Нет данных по выбранным параметрам.</td></tr><% } %>
+    </tbody></table></div>
+    <p class="hint">Показатели рассчитываются по данным таблиц вакансий, соискателей, откликов и заявлений.</p>
+  </section>
+</main><%- include('../partials/foot') %>
+</body>

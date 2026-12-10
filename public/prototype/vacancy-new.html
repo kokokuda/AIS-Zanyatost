@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разместить вакансию — АИС «Занятость»</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="topbar topbar-app">
+    <div class="topbar-inner">
+      <div class="brand">
+        АИС «Занятость»
+        <small>Содействие занятости населения</small>
+      </div>
+      <div class="user">
+        ООО «Логистик-Плюс» · <a href="index.html">Выйти</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Навигация работодателя -->
+  <nav class="nav" aria-label="Разделы кабинета работодателя">
+    <ul>
+      <li>
+        <a href="vacancies-employer.html">Мои вакансии</a>
+      </li>
+      <li>
+        <a href="vacancy-new.html" aria-current="page">Разместить вакансию</a>
+      </li>
+      <li>
+        <a href="responses-employer.html">Отклики</a>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="container-wide">
+
+    <!-- Заголовок страницы -->
+    <div class="page-head">
+      <div>
+        <h1>Разместить вакансию</h1>
+        <p class="lead">
+          Заполните информацию о вакансии для размещения в системе.
+        </p>
+      </div>
+    </div>
+
+    <form action="vacancies-employer.html" method="get">
+
+      <!-- Основная информация -->
+      <section class="card section">
+        <h2>Основная информация</h2>
+
+        <div class="field">
+          <label for="title">Название вакансии *</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="Например, менеджер по продажам"
+            required
+          >
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="profession">Профессиональная область *</label>
+            <select id="profession" name="profession" required>
+              <option value="">Выберите область</option>
+              <option>Административный персонал</option>
+              <option>Продажи и обслуживание клиентов</option>
+              <option>Информационные технологии</option>
+              <option>Логистика и склад</option>
+              <option>Производство</option>
+              <option>Бухгалтерия и финансы</option>
+              <option>Другое</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="employment">Тип занятости *</label>
+            <select id="employment" name="employment" required>
+              <option value="">Выберите тип</option>
+              <option>Полная занятость</option>
+              <option>Частичная занятость</option>
+              <option>Временная работа</option>
+              <option>Стажировка</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="description">Описание вакансии *</label>
+          <textarea
+            id="description"
+            name="description"
+            placeholder="Опишите основные задачи и обязанности сотрудника"
+            required
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Требования к кандидату -->
+      <section class="card section">
+        <h2>Требования к кандидату</h2>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="experience">Опыт работы</label>
+            <select id="experience" name="experience">
+              <option>Не требуется</option>
+              <option>От 1 года</option>
+              <option>От 3 лет</option>
+              <option>От 5 лет</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="education">Образование</label>
+            <select id="education" name="education">
+              <option>Не имеет значения</option>
+              <option>Среднее</option>
+              <option>Среднее профессиональное</option>
+              <option>Высшее</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="requirements">Дополнительные требования</label>
+          <textarea
+            id="requirements"
+            name="requirements"
+            placeholder="Укажите необходимые навыки, знания и умения"
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Условия работы -->
+      <section class="card section">
+        <h2>Условия работы</h2>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="salary-from">Заработная плата от, ₽ *</label>
+            <input
+              type="number"
+              id="salary-from"
+              name="salary_from"
+              min="0"
+              placeholder="50000"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="salary-to">Заработная плата до, ₽</label>
+            <input
+              type="number"
+              id="salary-to"
+              name="salary_to"
+              min="0"
+              placeholder="80000"
+            >
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="city">Город *</label>
+            <input
+              type="text"
+              id="city"
+              name="city"
+              placeholder="Например, Казань"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="address">Адрес рабочего места</label>
+            <input
+              type="text"
+              id="address"
+              name="address"
+              placeholder="Улица, дом"
+            >
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="schedule">График работы *</label>
+          <select id="schedule" name="schedule" required>
+            <option value="">Выберите график</option>
+            <option>5/2</option>
+            <option>2/2</option>
+            <option>Сменный график</option>
+            <option>Гибкий график</option>
+            <option>Удалённая работа</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="contacts">Контактная информация</label>
+          <input
+            type="text"
+            id="contacts"
+            name="contacts"
+            placeholder="Телефон или электронная почта для связи"
+          >
+        </div>
+      </section>
+
+      <!-- Кнопки -->
+      <section class="section">
+        <button type="submit" class="btn btn-primary">
+          Разместить вакансию
+        </button>
+
+        <p style="margin: 12px 0 0;">
+          <a
+            href="vacancies-employer.html"
+            class="btn btn-outline"
+          >
+            Отмена
+          </a>
+        </p>
+
+        <p class="note">
+          Учебный прототип. Данные вакансии не сохраняются в базе данных.
+        </p>
+      </section>
+
+    </form>
+  </main>
+
+</body>
+</html>

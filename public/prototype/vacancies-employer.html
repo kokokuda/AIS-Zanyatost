@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои вакансии — АИС «Занятость»</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar topbar-app">
+    <div class="topbar-inner">
+      <div class="brand">АИС «Занятость»
+        <small>Содействие занятости населения</small>
+      </div>
+      <div class="user">ООО «Логистик-Плюс» · <a href="index.html">Выйти</a></div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Разделы кабинета работодателя">
+    <ul>
+      <li><a href="vacancies-employer.html" aria-current="page">Мои вакансии</a></li>
+      <li><a href="vacancy-new.html">Разместить вакансию</a></li>
+      <li><a href="responses-employer.html">Отклики</a></li>
+    </ul>
+  </nav>
+
+  <main class="container-wide">
+
+    <div class="page-head">
+      <h1>Мои вакансии</h1>
+      <a class="btn btn-primary btn-inline" href="vacancy-new.html">Разместить вакансию</a>
+    </div>
+
+    <!-- Сводка по вакансиям -->
+    <div class="stats section">
+      <section class="card stat">
+        <div class="num">2</div>
+        <div class="label">Открытые вакансии</div>
+      </section>
+      <section class="card stat">
+        <div class="num">1</div>
+        <div class="label">Закрытая вакансия</div>
+      </section>
+      <section class="card stat">
+        <div class="num">10</div>
+        <div class="label">Откликов на открытые вакансии</div>
+      </section>
+    </div>
+
+    <!-- Список вакансий -->
+    <section class="card section">
+      <h2>Список вакансий</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Должность</th>
+              <th scope="col">Зарплата</th>
+              <th scope="col">Статус</th>
+              <th scope="col">Опубликована</th>
+              <th scope="col">Откликов</th>
+              <th scope="col">Действия</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Оператор склада<br><span class="muted">Санкт-Петербург</span></td>
+              <td>38&nbsp;000&nbsp;₽</td>
+              <td><span class="badge badge-ok">Открыта</span></td>
+              <td>01.10.2026</td>
+              <td><a href="responses-employer.html">7</a></td>
+              <td><button type="button" class="btn btn-outline btn-inline btn-sm">Закрыть</button></td>
+            </tr>
+            <tr>
+              <td>Водитель-экспедитор<br><span class="muted">Санкт-Петербург</span></td>
+              <td>52&nbsp;000&nbsp;₽</td>
+              <td><span class="badge badge-ok">Открыта</span></td>
+              <td>05.10.2026</td>
+              <td><a href="responses-employer.html">3</a></td>
+              <td><button type="button" class="btn btn-outline btn-inline btn-sm">Закрыть</button></td>
+            </tr>
+            <tr>
+              <td>Менеджер по логистике<br><span class="muted">Санкт-Петербург</span></td>
+              <td>65&nbsp;000&nbsp;₽</td>
+              <td><span class="badge badge-neutral">Закрыта</span><br><span class="muted">28.09.2026</span></td>
+              <td>15.09.2026</td>
+              <td><a href="responses-employer.html">11</a></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <span class="hint">Размещённые вакансии передаются на единую цифровую платформу «Работа в России».</span>
+    </section>
+
+    <p class="note">Учебный прототип. Все данные вымышлены.</p>
+  </main>
+
+</body>
+</html>

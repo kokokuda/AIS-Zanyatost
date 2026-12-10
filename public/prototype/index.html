@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — АИС «Занятость»</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* Вкладки выбора роли работают без JavaScript */
+    .role-switch > input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .tabs label {
+      flex: 1;
+      text-align: center;
+      padding: 10px 3px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: .78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -1px;
+    }
+
+    .tabs label:hover {
+      color: var(--blue);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .tabs {
+        flex-wrap: wrap;
+      }
+
+      .tabs label {
+        flex: 1 1 30%;
+        white-space: normal;
+        font-size: .8rem;
+      }
+    }
+
+    /* Подсветка активной вкладки */
+    #tab-seeker:checked ~ .tabs label[for="tab-seeker"],
+    #tab-employer:checked ~ .tabs label[for="tab-employer"],
+    #tab-specialist:checked ~ .tabs label[for="tab-specialist"],
+    #tab-analyst:checked ~ .tabs label[for="tab-analyst"],
+    #tab-admin:checked ~ .tabs label[for="tab-admin"] {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+    }
+
+    /* Отображение формы выбранной роли */
+    #tab-seeker:checked ~ .panels .panel-seeker,
+    #tab-employer:checked ~ .panels .panel-employer,
+    #tab-specialist:checked ~ .panels .panel-specialist,
+    #tab-analyst:checked ~ .panels .panel-analyst,
+    #tab-admin:checked ~ .panels .panel-admin {
+      display: block;
+    }
+
+    /* Видимый фокус при навигации с клавиатуры */
+    #tab-seeker:focus-visible ~ .tabs label[for="tab-seeker"],
+    #tab-employer:focus-visible ~ .tabs label[for="tab-employer"],
+    #tab-specialist:focus-visible ~ .tabs label[for="tab-specialist"],
+    #tab-analyst:focus-visible ~ .tabs label[for="tab-analyst"],
+    #tab-admin:focus-visible ~ .tabs label[for="tab-admin"] {
+      outline: 2px solid var(--blue);
+      outline-offset: -2px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      АИС «Занятость»
+      <small>Содействие занятости населения</small>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h1>Вход в систему</h1>
+
+      <div class="role-switch">
+
+        <!-- Переключатели ролей -->
+        <input type="radio" name="role" id="tab-seeker" checked>
+        <input type="radio" name="role" id="tab-employer">
+        <input type="radio" name="role" id="tab-specialist">
+        <input type="radio" name="role" id="tab-analyst">
+        <input type="radio" name="role" id="tab-admin">
+
+        <!-- Вкладки -->
+        <div class="tabs">
+          <label for="tab-seeker">Соискатель</label>
+          <label for="tab-employer">Работодатель</label>
+          <label for="tab-specialist">Специалист ЦЗН</label>
+          <label for="tab-analyst">Аналитик</label>
+          <label for="tab-admin">Администратор</label>
+        </div>
+
+        <div class="panels">
+
+          <!-- Соискатель -->
+          <section class="panel panel-seeker">
+            <p class="lead">
+              Поиск вакансий, постановка на учёт, пособие по безработице.
+            </p>
+
+            <form action="cabinet-jobseeker.html">
+              <div class="field">
+                <label for="seeker-email">Электронная почта</label>
+                <input
+                  type="email"
+                  id="seeker-email"
+                  autocomplete="username"
+                >
+              </div>
+
+              <div class="field">
+                <label for="seeker-pass">Пароль</label>
+                <input
+                  type="password"
+                  id="seeker-pass"
+                  autocomplete="current-password"
+                >
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                Войти
+              </button>
+            </form>
+
+            <div class="divider">или</div>
+
+            <a class="btn btn-outline" href="cabinet-jobseeker.html">
+              Войти через Госуслуги (ЕСИА)
+            </a>
+
+            <p class="note">
+              При первом входе через Госуслуги учётная запись
+              создаётся автоматически.
+            </p>
+          </section>
+
+          <!-- Работодатель -->
+          <section class="panel panel-employer">
+            <p class="lead">
+              Размещение вакансий, отклики и приглашения на собеседование.
+            </p>
+
+            <form action="vacancies-employer.html">
+              <div class="field">
+                <label for="employer-email">Электронная почта</label>
+                <input
+                  type="email"
+                  id="employer-email"
+                  autocomplete="username"
+                >
+              </div>
+
+              <div class="field">
+                <label for="employer-pass">Пароль</label>
+                <input
+                  type="password"
+                  id="employer-pass"
+                  autocomplete="current-password"
+                >
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                Войти
+              </button>
+            </form>
+
+            <div class="divider">или</div>
+
+            <a class="btn btn-outline" href="vacancies-employer.html">
+              Войти через Госуслуги (ЕСИА)
+            </a>
+          </section>
+
+          <!-- Специалист службы занятости -->
+          <section class="panel panel-specialist">
+            <p class="lead">
+              Рассмотрение заявлений, назначение пособий, направление на обучение.
+            </p>
+
+            <form action="applications-specialist.html">
+              <div class="field">
+                <label for="spec-email">Служебная электронная почта</label>
+                <input
+                  type="email"
+                  id="spec-email"
+                  autocomplete="username"
+                >
+              </div>
+
+              <div class="field">
+                <label for="spec-pass">Пароль</label>
+                <input
+                  type="password"
+                  id="spec-pass"
+                  autocomplete="current-password"
+                >
+              </div>
+
+
+
+              <button type="submit" class="btn btn-primary">
+                Войти
+              </button>
+            </form>
+
+            <div class="divider">или</div>
+
+            <a class="btn btn-outline" href="applications-specialist.html">
+              Войти через Госуслуги (ЕСИА)
+            </a>
+          </section>
+
+          <!-- Аналитик -->
+          <section class="panel panel-analyst">
+            <p class="lead">
+              Формирование отчётов, анализ показателей трудоустройства
+              и статистики рынка труда.
+            </p>
+
+            <form action="analytics.html">
+              <div class="field">
+                <label for="analyst-email">
+                  Служебная электронная почта
+                </label>
+                <input
+                  type="email"
+                  id="analyst-email"
+                  autocomplete="username"
+                >
+              </div>
+
+              <div class="field">
+                <label for="analyst-pass">Пароль</label>
+                <input
+                  type="password"
+                  id="analyst-pass"
+                  autocomplete="current-password"
+                >
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                Войти
+              </button>
+            </form>
+
+            <p class="note">
+              Раздел предназначен для сотрудников,
+              работающих с аналитическими и отчётными данными системы.
+            </p>
+          </section>
+
+          <!-- Администратор -->
+          <section class="panel panel-admin">
+            <p class="lead">
+              Управление пользователями, настройка системы
+              и контроль её технического состояния.
+            </p>
+
+            <form action="admin.html">
+              <div class="field">
+                <label for="admin-email">
+                  Служебная электронная почта
+                </label>
+                <input
+                  type="email"
+                  id="admin-email"
+                  autocomplete="username"
+                >
+              </div>
+
+              <div class="field">
+                <label for="admin-pass">Пароль</label>
+                <input
+                  type="password"
+                  id="admin-pass"
+                  autocomplete="current-password"
+                >
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                Войти
+              </button>
+            </form>
+
+            <p class="note">
+              Раздел предназначен для администрирования
+              и технического обслуживания системы.
+            </p>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+    <p class="note">
+      Учебный прототип. Вход ничего не проверяет, данные вымышлены.
+    </p>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+<%- include('../partials/head', { title, styles: ['/css/responses.css'] }) %>
+<div class="page-layout">
+  <%- include('../partials/nav-jobseeker', { nav, current }) %>
+  <main class="page-main"><%- include('../partials/topbar', { title }) %>
+    <section class="content">
+      <div class="page-heading"><div><h1>Мои собеседования</h1><p>Здесь отображаются приглашения от работодателей и их результаты.</p></div></div>
+      <% if (flash) { %><p class="<%= flash.type === 'success' ? 'success' : 'warn' %>"><%= flash.message %></p><% } %>
+      <% if (!items.length) { %><div class="empty-state"><h2>Пока нет приглашений</h2><p>Когда работодатель пригласит вас на собеседование, информация появится здесь.</p><a href="/jobseeker/vacancies" class="btn btn-primary">Найти вакансии</a></div><% } %>
+      <div class="responses-list"><% items.forEach(item => { %>
+        <article class="response-card">
+          <div class="response-card-top"><div><h2><%= item.Должность %></h2><p class="response-company"><%= item.Организация %></p></div><span class="response-status"><%= item.Статус %></span></div>
+          <div class="response-info"><div><span>Дата и время</span><strong><%= fmtDate(item.Дата_время) %></strong></div><div><span>Формат</span><strong><%= item.Формат || 'Не указан' %></strong></div><div><span>Работодатель</span><strong><%= item.Работодатель %></strong></div></div>
+          <% if (item.Место) { %><p><strong>Место:</strong> <%= item.Место %></p><% } %>
+          <% if (item.Ссылка) { %><p><strong>Ссылка:</strong> <a href="<%= item.Ссылка %>" target="_blank" rel="noopener noreferrer">Перейти к встрече</a></p><% } %>
+          <% if (item.Сообщение) { %><p><strong>Сообщение:</strong> <%= item.Сообщение %></p><% } %>
+          <% if (item.Статус === 'Ожидает ответа') { %><div class="filters"><form method="post" action="/jobseeker/interviews/<%= item.Код_собеседования %>/respond"><input type="hidden" name="decision" value="Принято"><button class="btn btn-primary btn-inline" type="submit">Принять приглашение</button></form><form method="post" action="/jobseeker/interviews/<%= item.Код_собеседования %>/respond"><input type="hidden" name="decision" value="Отклонено"><button class="btn btn-outline btn-inline" type="submit">Отказаться</button></form></div><% } %>
+          <% if (item.Результат) { %><p><strong>Результат:</strong> <%= item.Результат %></p><% } %>
+        </article>
+      <% }) %></div>
+    </section>
+  </main>
+</div><%- include('../partials/foot') %>

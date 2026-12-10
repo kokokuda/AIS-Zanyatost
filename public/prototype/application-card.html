@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявление — АИС «Занятость»</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .tabset > input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+    .tabbar { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-bottom: 20px; overflow-x: auto; }
+    .tabbar label {
+      padding: 10px 14px; cursor: pointer; white-space: nowrap;
+      font-weight: 600; font-size: .92rem; color: var(--muted);
+      border-bottom: 3px solid transparent; margin-bottom: -1px;
+    }
+    .tabbar label:hover { color: var(--blue); }
+    .tpanel { display: none; }
+    #t1:checked ~ .tabbar label[for="t1"],
+    #t2:checked ~ .tabbar label[for="t2"],
+    #t3:checked ~ .tabbar label[for="t3"],
+    #t4:checked ~ .tabbar label[for="t4"],
+    #t5:checked ~ .tabbar label[for="t5"],
+    #t6:checked ~ .tabbar label[for="t6"] { color: var(--blue); border-bottom-color: var(--blue); }
+    #t1:checked ~ .tpanels .p1,
+    #t2:checked ~ .tpanels .p2,
+    #t3:checked ~ .tpanels .p3,
+    #t4:checked ~ .tpanels .p4,
+    #t5:checked ~ .tpanels .p5,
+    #t6:checked ~ .tpanels .p6 { display: block; }
+    #t1:focus-visible ~ .tabbar label[for="t1"],
+    #t2:focus-visible ~ .tabbar label[for="t2"],
+    #t3:focus-visible ~ .tabbar label[for="t3"],
+    #t4:focus-visible ~ .tabbar label[for="t4"],
+    #t5:focus-visible ~ .tabbar label[for="t5"],
+    #t6:focus-visible ~ .tabbar label[for="t6"] { outline: 2px solid var(--blue); outline-offset: -2px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar topbar-app">
+    <div class="topbar-inner">
+      <div class="brand">АИС «Занятость»
+        <small>Рабочее место специалиста службы занятости</small>
+      </div>
+      <div class="user">Петров Виктор Васильевич · <a href="index.html">Выйти</a></div>
+    </div>
+  </header>
+
+  <main class="container-wide">
+
+    <a class="back" href="applications-specialist.html">← Все заявления</a>
+
+    <div class="page-head">
+      <h1>Заявление: Смирнов Андрей Николаевич</h1>
+      <span class="badge badge-wait badge-long">Зарегистрирован в целях поиска подходящей работы</span>
+    </div>
+
+    <!-- Основные сведения -->
+    <section class="card section">
+      <div class="grid-2">
+        <dl class="kv">
+          <dt>Дата подачи</dt>
+          <dd>12.10.2026</dd>
+          <dt>Дата регистрации</dt>
+          <dd>12.10.2026</dd>
+          <dt>Специалист</dt>
+          <dd>Петров В. В.</dd>
+        </dl>
+        <dl class="kv">
+          <dt>Предложение работы до</dt>
+          <dd>22.10.2026</dd>
+          <dt>Решение до</dt>
+          <dd>23.10.2026 <span class="warn">осталось 3 дня</span></dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Вкладки: работа специалиста по заявлению -->
+    <section class="card section tabset">
+      <input type="radio" name="tab" id="t1" checked>
+      <input type="radio" name="tab" id="t2">
+      <input type="radio" name="tab" id="t3">
+      <input type="radio" name="tab" id="t4">
+      <input type="radio" name="tab" id="t5">
+      <input type="radio" name="tab" id="t6">
+
+      <div class="tabbar">
+        <label for="t1">Профилирование</label>
+        <label for="t2">Справка о заработке</label>
+        <label for="t3">Варианты работы</label>
+        <label for="t4">Решение</label>
+        <label for="t5">Пособие</label>
+        <label for="t6">Обучение</label>
+      </div>
+
+      <div class="tpanels">
+
+        <!-- 1. Профилирование -->
+        <div class="tpanel p1">
+          <h2>Сведения из заявления</h2>
+          <dl class="kv">
+            <dt>Образование</dt>
+            <dd>Среднее профессиональное</dd>
+            <dt>Последнее место работы</dt>
+            <dd>ООО «Автосервис-Плюс»</dd>
+            <dt>Последняя должность</dt>
+            <dd>Слесарь по ремонту автомобилей</dd>
+            <dt>Причина увольнения</dt>
+            <dd>Сокращение штата</dd>
+          </dl>
+
+          <h2 style="margin-top: 24px;">Профилирование</h2>
+          <div class="field">
+            <label for="prof-result">Результат профилирования</label>
+            <textarea id="prof-result">Опыт работы по специальности 8 лет, квалификация подтверждена. Готов к работе в пределах города. Возможна переподготовка.</textarea>
+          </div>
+          <div class="field">
+            <label for="prof-plan">Индивидуальный план поиска работы</label>
+            <textarea id="prof-plan">1. Подбор вариантов работы по специальности в течение 10 дней со дня регистрации.
+2. При отсутствии подходящих вариантов — консультация о профессиональной переподготовке.</textarea>
+          </div>
+          <button type="button" class="btn btn-primary btn-inline">Сохранить</button>
+        </div>
+
+        <!-- 2. Справка о среднем заработке -->
+        <div class="tpanel p2">
+          <h2>Справка о среднем заработке</h2>
+          <dl class="kv">
+            <dt>Номер справки</dt>
+            <dd>№ 212</dd>
+            <dt>Дата выдачи</dt>
+            <dd>08.10.2026</dd>
+            <dt>Прежний работодатель</dt>
+            <dd>ООО «Автосервис-Плюс»</dd>
+            <dt>ИНН работодателя</dt>
+            <dd>7801234560</dd>
+            <dt>Период</dt>
+            <dd>01.07.2026 — 30.09.2026</dd>
+            <dt>Средний заработок</dt>
+            <dd>41&nbsp;000,00&nbsp;₽</dd>
+            <dt>Форма хранения</dt>
+            <dd>Электронная копия</dd>
+            <dt>Место хранения</dt>
+            <dd>/scans/2026/spravka_212.pdf</dd>
+            <dt>Принял</dt>
+            <dd>Петров В. В.</dd>
+          </dl>
+          <span class="hint">Справка нужна для расчёта пособия. Если справки нет, пособие назначается в минимальном размере.</span>
+          <p style="margin: 16px 0 0;">
+            <button type="button" class="btn btn-outline btn-inline">Заменить справку</button>
+          </p>
+        </div>
+
+        <!-- 3. Варианты работы -->
+        <div class="tpanel p3">
+          <h2>Варианты работы, предложенные гражданину</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Вакансия</th>
+                  <th scope="col">Работодатель</th>
+                  <th scope="col">Предложена</th>
+                  <th scope="col">Результат переговоров</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Продавец-консультант</td>
+                  <td>ООО «Торговый дом Север»</td>
+                  <td>14.10.2026</td>
+                  <td><span class="badge badge-neutral">Отказ работодателя</span></td>
+                </tr>
+                <tr>
+                  <td>Слесарь-ремонтник</td>
+                  <td>ООО «Моторс»</td>
+                  <td>16.10.2026</td>
+                  <td><span class="badge badge-wait">Результат не сообщён</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <span class="hint">Отказов соискателя от подходящей работы: 0 из 2. Два отказа в течение 10 дней со дня регистрации — основание для отказа в признании безработным.</span>
+          <p style="margin: 16px 0 0;">
+            <button type="button" class="btn btn-primary btn-inline">Предложить вариант работы</button>
+          </p>
+        </div>
+
+        <!-- 4. Решение -->
+        <div class="tpanel p4">
+          <h2>Решение по заявлению</h2>
+          <ul class="checklist">
+            <li><span class="ok" aria-hidden="true">✓</span><span class="sr-only">Выполнено:</span> Заявление зарегистрировано (12.10.2026)</li>
+            <li><span class="ok" aria-hidden="true">✓</span><span class="sr-only">Выполнено:</span> Профилирование проведено</li>
+            <li><span class="ok" aria-hidden="true">✓</span><span class="sr-only">Выполнено:</span> Справка о среднем заработке принята</li>
+            <li><span class="ok" aria-hidden="true">✓</span><span class="sr-only">Выполнено:</span> Отказов соискателя от подходящей работы: 0 из 2</li>
+            <li><span class="todo" aria-hidden="true">○</span><span class="sr-only">Не выполнено:</span> Срок предложения работы (до 22.10.2026) ещё не истёк</li>
+          </ul>
+          <div class="field">
+            <label for="decision">Решение</label>
+            <select id="decision">
+              <option>Присвоить статус «Безработный»</option>
+              <option>Отказать в признании безработным</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="refusal">Причина отказа</label>
+            <textarea id="refusal"></textarea>
+            <span class="hint">Заполняется только при отказе, в этом случае причина обязательна.</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-inline">Принять решение</button>
+          <span class="hint">Решение принимается не позднее 23.10.2026.</span>
+        </div>
+
+        <!-- 5. Пособие -->
+        <div class="tpanel p5">
+          <h2>Пособие по безработице</h2>
+          <dl class="kv">
+            <dt>Статус</dt>
+            <dd>Не назначено</dd>
+            <dt>Справка о заработке</dt>
+            <dd>№ 212, 41&nbsp;000,00&nbsp;₽</dd>
+          </dl>
+          <p style="margin: 16px 0 0;">
+            <button type="button" class="btn btn-primary btn-inline" disabled>Назначить пособие</button>
+          </p>
+          <span class="hint">Назначение доступно после присвоения статуса «Безработный».</span>
+        </div>
+
+        <!-- 6. Обучение -->
+        <div class="tpanel p6">
+          <h2>Направление на обучение</h2>
+          <p class="lead">Направлений на обучение пока нет.</p>
+          <div class="field">
+            <label for="edu-org">Образовательная организация</label>
+            <input type="text" id="edu-org">
+          </div>
+          <div class="field">
+            <label for="edu-program">Программа обучения</label>
+            <input type="text" id="edu-program">
+          </div>
+          <div class="field">
+            <label for="edu-date">Дата направления</label>
+            <input type="date" id="edu-date">
+            <span class="hint">Результат обучения вносится после его завершения.</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-inline">Выдать направление</button>
+        </div>
+
+      </div>
+    </section>
+
+    <p class="note">Учебный прототип. Все данные вымышлены.</p>
+  </main>
+
+</body>
+</html>

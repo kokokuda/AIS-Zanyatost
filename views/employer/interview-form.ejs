@@ -1,0 +1,23 @@
+<%- include('../partials/head', { title }) %>
+<body>
+  <%- include('../partials/topbar-employer', { profile: null }) %>
+  <%- include('../partials/nav-employer', { current: '/employer/responses' }) %>
+  <main class="container-wide">
+    <div class="page-head"><div><h1>Приглашение на собеседование</h1><p class="lead">Кандидат: <strong><%= response.Соискатель %></strong> · Вакансия: <strong><%= response.Должность %></strong></p></div></div>
+    <% if (error) { %><p class="warn" role="alert"><%= error %></p><% } %>
+    <section class="card section">
+      <form method="post" action="/employer/responses/<%= response.Код_отклика %>/interview">
+        <div class="grid-2">
+          <div class="field"><label for="dateTime">Дата и время</label><input id="dateTime" name="dateTime" type="datetime-local" min="<%= new Date(Date.now()+60000).toISOString().slice(0,16) %>" value="<%= values.dateTime || '' %>" required></div>
+          <div class="field"><label for="format">Формат</label><select id="format" name="format" required><option value="">Выберите формат</option><option value="Онлайн" <%= values.format === 'Онлайн' ? 'selected' : '' %>>Онлайн</option><option value="Очно" <%= values.format === 'Очно' ? 'selected' : '' %>>Очно</option></select></div>
+          <div class="field"><label for="place">Адрес (для очного формата)</label><input id="place" name="place" maxlength="300" value="<%= values.place || '' %>" placeholder="Адрес офиса"></div>
+          <div class="field"><label for="link">Ссылка (для онлайн-формата)</label><input id="link" name="link" type="url" maxlength="500" value="<%= values.link || '' %>" placeholder="https://..."></div>
+        </div>
+        <div class="field"><label for="message">Сообщение кандидату</label><textarea id="message" name="message" maxlength="1000" rows="4"><%= values.message || '' %></textarea></div>
+        <button class="btn btn-primary btn-inline" type="submit">Отправить приглашение</button>
+        <a class="btn btn-outline btn-inline" href="/employer/responses">Отмена</a>
+      </form>
+    </section>
+  </main>
+  <%- include('../partials/foot') %>
+</body>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — АИС «Занятость»</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar topbar-app">
+    <div class="topbar-inner">
+      <div class="brand">АИС «Занятость»
+        <small>Содействие занятости населения</small>
+      </div>
+      <div class="user">Иванова Мария Сергеевна · <a href="index.html">Выйти</a></div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Разделы кабинета соискателя">
+    <ul>
+      <li><a href="cabinet-jobseeker.html" aria-current="page">Кабинет</a></li>
+      <li><a href="resumes.html">Резюме</a></li>
+      <li><a href="vacancies-search.html">Поиск вакансий</a></li>
+      <li><a href="responses-jobseeker.html">Мои отклики</a></li>
+      <li><a href="application-jobseeker.html">Заявление</a></li>
+      <li><a href="variants-jobseeker.html">Варианты работы</a></li>
+    </ul>
+  </nav>
+
+  <main class="container-wide">
+    <h1>Личный кабинет</h1>
+
+    <div class="grid-2 section">
+
+      <!-- Заявление на постановку на учёт -->
+      <section class="card">
+        <h2>Заявление на постановку на учёт</h2>
+        <dl class="kv">
+          <dt>Статус</dt>
+          <dd><span class="badge badge-ok">Безработный</span></dd>
+          <dt>Дата подачи</dt>
+          <dd>03.10.2026</dd>
+          <dt>Дата регистрации</dt>
+          <dd>03.10.2026</dd>
+          <dt>Решение принято</dt>
+          <dd>13.10.2026</dd>
+          <dt>Специалист</dt>
+          <dd>Петров В. В.</dd>
+        </dl>
+        <p style="margin: 16px 0 0;">
+          <button type="button" class="btn btn-primary btn-inline" disabled>Подать заявление</button>
+        </p>
+        <span class="hint">У вас уже есть действующее заявление.</span>
+      </section>
+
+      <!-- Пособие -->
+      <section class="card">
+        <h2>Пособие по безработице</h2>
+        <dl class="kv">
+          <dt>Статус</dt>
+          <dd><span class="badge badge-ok">Выплачивается</span></dd>
+          <dt>Размер в месяц</dt>
+          <dd>7 500,00 ₽</dd>
+          <dt>Период выплаты</dt>
+          <dd>13.10.2026 — 13.04.2027</dd>
+          <dt>Справка о заработке</dt>
+          <dd>принята, № 145 от 28.09.2026</dd>
+        </dl>
+        <span class="hint">Размер рассчитан по справке о среднем заработке за последние 3 месяца работы.</span>
+      </section>
+
+    </div>
+
+    <!-- Варианты работы -->
+    <section class="card section">
+      <h2>Варианты работы от службы занятости</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Вакансия</th>
+              <th scope="col">Работодатель</th>
+              <th scope="col">Предложена</th>
+              <th scope="col">Результат</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Продавец-консультант</td>
+              <td>ООО «Торговый дом Север»</td>
+              <td>05.10.2026</td>
+              <td><span class="badge badge-neutral">Отказ работодателя</span></td>
+            </tr>
+            <tr>
+              <td>Оператор склада</td>
+              <td>ООО «Логистик-Плюс»</td>
+              <td>08.10.2026</td>
+              <td><span class="badge badge-neutral">Отказ работодателя</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <span class="hint">Отказ работодателя не влияет на право на пособие.</span>
+      <p style="margin: 14px 0 0;">
+        <a class="btn btn-outline btn-inline" href="variants-jobseeker.html">Все варианты работы</a>
+      </p>
+    </section>
+
+    <!-- Направление на обучение -->
+    <section class="card section">
+      <h2>Направление на обучение</h2>
+      <dl class="kv">
+        <dt>Организация</dt>
+        <dd>Центр профессиональной подготовки «Перспектива»</dd>
+        <dt>Программа</dt>
+        <dd>Бухгалтерский учёт и налогообложение</dd>
+        <dt>Направление выдано</dt>
+        <dd>14.10.2026</dd>
+        <dt>Результат</dt>
+        <dd><span class="badge badge-wait">Обучение не завершено</span></dd>
+      </dl>
+    </section>
+
+    <p class="note">Учебный прототип. Все данные вымышлены.</p>
+  </main>
+
+</body>
+</html>

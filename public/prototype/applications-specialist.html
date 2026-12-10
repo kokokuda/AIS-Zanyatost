@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявления — АИС «Занятость»</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar topbar-app">
+    <div class="topbar-inner">
+      <div class="brand">АИС «Занятость»
+        <small>Рабочее место специалиста службы занятости</small>
+      </div>
+      <div class="user">Петров Виктор Васильевич · <a href="index.html">Выйти</a></div>
+    </div>
+  </header>
+
+  <main class="container-wide">
+
+    <h1>Заявления на постановку на учёт</h1>
+
+    <!-- Сводка -->
+    <div class="stats section">
+      <section class="card stat">
+        <div class="num">2</div>
+        <div class="label">Ожидают решения</div>
+      </section>
+      <section class="card stat">
+        <div class="num">1</div>
+        <div class="label">Без назначенного специалиста</div>
+      </section>
+      <section class="card stat">
+        <div class="num">1</div>
+        <div class="label">Срок решения истекает в ближайшие 3 дня</div>
+      </section>
+    </div>
+
+    <!-- Фильтры -->
+    <section class="card section">
+      <form class="filters" action="applications-specialist.html">
+        <div class="field">
+          <label for="f-status">Статус</label>
+          <select id="f-status">
+            <option>Все статусы</option>
+            <option>Зарегистрирован в целях поиска подходящей работы</option>
+            <option>Безработный</option>
+            <option>Отказано в признании безработным</option>
+            <option>Трудоустроен</option>
+            <option>Снят с учёта</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-name">Соискатель</label>
+          <input type="search" id="f-name" placeholder="ФИО">
+        </div>
+        <button type="submit" class="btn btn-primary btn-inline">Найти</button>
+      </form>
+    </section>
+
+    <!-- Список заявлений -->
+    <section class="card section">
+      <h2>Список заявлений</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Соискатель</th>
+              <th scope="col">Подано</th>
+              <th scope="col">Сроки</th>
+              <th scope="col">Статус</th>
+              <th scope="col">Специалист</th>
+              <th scope="col">Действия</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Смирнов Андрей Николаевич</td>
+              <td>12.10.2026</td>
+              <td><span class="nowrap">Предложение до 22.10.2026</span><br><span class="nowrap">Решение до 23.10.2026</span><br><span class="warn">осталось 3 дня</span></td>
+              <td><span class="badge badge-wait badge-long">Зарегистрирован в целях поиска подходящей работы</span></td>
+              <td class="nowrap">Петров В. В.</td>
+              <td><a class="btn btn-outline btn-inline btn-sm" href="application-card.html">Открыть</a></td>
+            </tr>
+            <tr>
+              <td>Кузнецова Ольга Павловна</td>
+              <td>15.10.2026</td>
+              <td><span class="nowrap">Предложение до 25.10.2026</span><br><span class="nowrap">Решение до 26.10.2026</span><br><span class="muted">осталось 6 дней</span></td>
+              <td><span class="badge badge-wait badge-long">Зарегистрирован в целях поиска подходящей работы</span></td>
+              <td><span class="muted">не назначен</span></td>
+              <td><a class="btn btn-outline btn-inline btn-sm" href="application-card.html">Открыть</a></td>
+            </tr>
+            <tr>
+              <td>Соколов Дмитрий Игоревич</td>
+              <td>08.10.2026</td>
+              <td><span class="nowrap">Предложение до 18.10.2026</span><br><span class="nowrap">Решение до 19.10.2026</span></td>
+              <td><span class="badge badge-no badge-long">Отказано в признании безработным</span></td>
+              <td class="nowrap">Петров В. В.</td>
+              <td><a class="btn btn-outline btn-inline btn-sm" href="application-card.html">Открыть</a></td>
+            </tr>
+            <tr>
+              <td>Иванова Мария Сергеевна</td>
+              <td>03.10.2026</td>
+              <td><span class="nowrap">Предложение до 13.10.2026</span><br><span class="nowrap">Решение до 14.10.2026</span></td>
+              <td><span class="badge badge-ok badge-long">Безработный</span></td>
+              <td class="nowrap">Петров В. В.</td>
+              <td><a class="btn btn-outline btn-inline btn-sm" href="application-card.html">Открыть</a></td>
+            </tr>
+            <tr>
+              <td>Лебедева Анна Викторовна</td>
+              <td>01.10.2026</td>
+              <td><span class="nowrap">Предложение до 11.10.2026</span><br><span class="nowrap">Решение до 12.10.2026</span></td>
+              <td><span class="badge badge-neutral badge-long">Трудоустроен</span></td>
+              <td class="nowrap">Петров В. В.</td>
+              <td><a class="btn btn-outline btn-inline btn-sm" href="application-card.html">Открыть</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <span class="hint">Срок предложения работы — 10 дней со дня регистрации, решение принимается не позднее 11 дней со дня подачи заявления. Условная текущая дата прототипа: 20.10.2026.</span>
+    </section>
+
+    <p class="note">Учебный прототип. Все данные вымышлены.</p>
+  </main>
+
+</body>
+</html>

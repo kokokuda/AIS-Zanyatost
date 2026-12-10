@@ -1,0 +1,167 @@
+<%- include('../partials/head', {
+  title,
+  styles: ['/css/vacancies.css']
+}) %>
+
+<div class="page-layout">
+  <%- include('../partials/nav-jobseeker', { nav, current }) %>
+
+  <main class="page-main">
+    <%- include('../partials/topbar', { title }) %>
+
+    <section class="content">
+      <% if (flash) { %>
+        <div class="notice <%= flash.type === 'success' ? 'notice-success' : 'notice-error' %>">
+          <%= flash.message %>
+        </div>
+      <% } %>
+
+      <div class="page-heading">
+        <div>
+          <h1>Поиск вакансий</h1>
+          <p>Найдите подходящую работу среди актуальных предложений работодателей.</p>
+        </div>
+      </div>
+
+      <form action="/jobseeker/vacancies" method="GET" class="search-form">
+        <div class="form-group">
+          <label for="position">Должность</label>
+          <input
+            type="text"
+            id="position"
+            name="position"
+            placeholder="Например, менеджер"
+            value="<%= filters.position %>"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="region">Регион</label>
+          <input
+            type="text"
+            id="region"
+            name="region"
+            placeholder="Например, Санкт-Петербург"
+            value="<%= filters.region %>"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="salary">Зарплата от, руб.</label>
+          <input
+            type="number"
+            id="salary"
+            name="salary"
+            min="0"
+            step="1000"
+            placeholder="Например, 40000"
+            value="<%= filters.salary || '' %>"
+          >
+        </div>
+
+        <div class="search-actions">
+          <button type="submit" class="btn btn-primary">Найти вакансии</button>
+          <a href="/jobseeker/vacancies" class="btn btn-secondary">Сбросить</a>
+        </div>
+      </form>
+
+      <div class="results-heading">
+        <h2>Доступные вакансии</h2>
+        <span>Найдено: <%= vacancies.length %></span>
+      </div>
+
+      <% if (vacancies.length > 0) { %>
+        <div class="vacancy-grid">
+          <% vacancies.forEach(vacancy => { %>
+            <article class="vacancy-card">
+              <h3><%= vacancy.Должность %></h3>
+
+              <div class="vacancy-salary">
+                <% if (vacancy.Зарплата !== null) { %>
+                  <%= Number(vacancy.Зарплата).toLocaleString('ru-RU') %> ₽
+                <% } else { %>
+                  Зарплата не указана
+                <% } %>
+              </div>
+
+              <p class="vacancy-region">
+                <%= vacancy.Регион || 'Регион не указан' %>
+              </p>
+
+              <% if (vacancy.Требования) { %>
+                <div class="vacancy-description">
+                  <strong>Требования</strong>
+                  <p><%= vacancy.Требования %></p>
+                </div>
+              <% } %>
+
+              <% if (vacancy.Условия) { %>
+                <div class="vacancy-description">
+                  <strong>Условия</strong>
+                  <p><%= vacancy.Условия %></p>
+                </div>
+              <% } %>
+
+              <div class="vacancy-date">
+                Опубликована:
+                <%= new Date(vacancy.Дата_публикации).toLocaleDateString('ru-RU') %>
+              </div>
+
+              <% if (vacancy.Уже_откликнулась) { %>
+                <button type="button" class="btn btn-applied" disabled>
+                  Вы уже откликнулись
+                </button>
+              <% } else if (resumes.length > 0) { %>
+                <button
+                  type="button"
+                  class="btn btn-respond"
+                  data-vacancy-id="<%= vacancy.Код_вакансии %>"
+                  data-vacancy-title="<%= vacancy.Должность %>"
+                >
+                  Откликнуться
+                </button>
+              <% } else { %>
+                <a href="/jobseeker/resumes" class="btn btn-respond">
+                  Сначала создайте резюме
+                </a>
+              <% } %>
+            </article>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <h3>Вакансии не найдены</h3>
+          <p>Попробуйте изменить параметры поиска.</p>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</div>
+
+<% if (resumes.length > 0) { %>
+  <div class="response-modal" id="responseModal" aria-hidden="true">
+    <div class="response-modal-window" role="dialog" aria-modal="true" aria-labelledby="responseModalTitle">
+      <button type="button" class="response-modal-close" id="closeResponseModal" aria-label="Закрыть">&times;</button>
+      <h2 id="responseModalTitle">Отклик на вакансию</h2>
+      <p class="response-modal-vacancy" id="responseVacancyTitle"></p>
+
+      <form id="responseForm" method="POST">
+        <label for="resumeId">Выберите резюме</label>
+        <select id="resumeId" name="resumeId" required>
+          <% resumes.forEach(resume => { %>
+            <option value="<%= resume.Код_резюме %>">
+              <%= resume.Желаемая_должность %> · <%= new Date(resume.Дата_создания).toLocaleDateString('ru-RU') %>
+            </option>
+          <% }) %>
+        </select>
+        <div class="response-modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelResponse">Отмена</button>
+          <button type="submit" class="btn btn-primary">Отправить отклик</button>
+        </div>
+      </form>
+    </div>
+  </div>
+<% } %>
+
+<script src="/js/vacancies.js"></script>
+<%- include('../partials/foot') %>

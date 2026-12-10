@@ -1,0 +1,41 @@
+<%- include('../partials/head', { title }) %>
+<body>
+  <%- include('../partials/topbar-employer', { profile }) %>
+  <%- include('../partials/nav-employer', { current }) %>
+  <main class="container-wide">
+    <a class="back" href="/employer/responses">← Вернуться к откликам</a>
+    <div class="page-head">
+      <div>
+        <h1>Резюме соискателя</h1>
+        <p class="lead">Отклик на вакансию «<%= response.Должность %>»</p>
+      </div>
+    </div>
+
+    <section class="card section">
+      <h2>Соискатель</h2>
+      <dl class="kv">
+        <dt>ФИО</dt><dd><%= response.ФИО || 'Не указано' %></dd>
+        <dt>Электронная почта</dt><dd><%= response.Email || 'Не указана' %></dd>
+        <dt>Дата отклика</dt><dd><%= fmtDate(response.Дата_отклика) %></dd>
+      </dl>
+    </section>
+
+    <section class="card section">
+      <h2>Информация о резюме</h2>
+      <dl class="kv">
+        <dt>Желаемая должность</dt><dd><%= response.Желаемая_должность || 'Не указана' %></dd>
+        <dt>Опыт работы</dt><dd><%= response.Опыт_лет == null ? 'Не указан' : (Number(response.Опыт_лет) === 0 ? 'Без опыта' : response.Опыт_лет + ' лет') %></dd>
+        <dt>Образование</dt><dd><%= response.Образование || 'Не указано' %></dd>
+        <dt>Желаемая зарплата</dt><dd><%= response.Желаемая_зарплата == null ? 'Не указана' : fmtMoney(response.Желаемая_зарплата) %></dd>
+        <dt>Регион</dt><dd><%= response.Регион || 'Не указан' %></dd>
+        <dt>Навыки</dt><dd class="pre-wrap"><%= response.Навыки || 'Не указаны' %></dd>
+        <dt>Дата создания</dt><dd><%= fmtDate(response.Дата_создания) %></dd>
+      </dl>
+      <% if (response.Путь_к_файлу) { %>
+        <p><a class="btn btn-outline btn-inline" href="<%= response.Путь_к_файлу %>" target="_blank" rel="noopener">Открыть файл резюме</a></p>
+      <% } else { %>
+        <p class="hint">К резюме не прикреплён файл.</p>
+      <% } %>
+    </section>
+  </main>
+  <%- include('../partials/foot') %>

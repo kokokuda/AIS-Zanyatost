@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои отклики — АИС «Занятость»</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .field input, .field select { min-height: 44px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar topbar-app">
+    <div class="topbar-inner">
+      <div class="brand">АИС «Занятость»
+        <small>Содействие занятости населения</small>
+      </div>
+      <div class="user">Иванова Мария Сергеевна · <a href="index.html">Выйти</a></div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Разделы кабинета соискателя">
+    <ul>
+      <li><a href="cabinet-jobseeker.html">Кабинет</a></li>
+      <li><a href="resumes.html">Резюме</a></li>
+      <li><a href="vacancies-search.html">Поиск вакансий</a></li>
+      <li><a href="responses-jobseeker.html" aria-current="page">Мои отклики</a></li>
+      <li><a href="application-jobseeker.html">Заявление</a></li>
+      <li><a href="variants-jobseeker.html">Варианты работы</a></li>
+    </ul>
+  </nav>
+
+  <main class="container-wide">
+
+    <h1>Мои отклики</h1>
+    <p class="lead">Отклики на вакансии и приглашения на собеседование.</p>
+
+    <section class="card section">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Вакансия</th>
+              <th scope="col">Работодатель</th>
+              <th scope="col">Резюме</th>
+              <th scope="col">Отклик</th>
+              <th scope="col">Собеседование</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Кладовщик</td>
+              <td>ООО «Склад-Центр»</td>
+              <td>Кладовщик</td>
+              <td>06.10.2026</td>
+              <td>09.10.2026, 10:00<br><span class="badge badge-neutral">Отказ работодателя</span></td>
+            </tr>
+            <tr>
+              <td>Водитель-экспедитор</td>
+              <td>ООО «Логистик-Плюс»</td>
+              <td>Кладовщик</td>
+              <td>12.10.2026</td>
+              <td>22.10.2026, 15:00<br><span class="badge badge-wait">Назначено</span></td>
+            </tr>
+            <tr>
+              <td>Комплектовщик заказов</td>
+              <td>ООО «Маркет-Опт»</td>
+              <td>Кладовщик</td>
+              <td>15.10.2026</td>
+              <td><span class="muted">Приглашения пока нет</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <span class="hint">Приглашение на собеседование отправляет работодатель, результат вносится после встречи.</span>
+      <p style="margin: 14px 0 0;">
+        <a class="btn btn-outline btn-inline" href="vacancies-search.html">Найти вакансии</a>
+      </p>
+    </section>
+
+    <p class="note">Учебный прототип. Все данные вымышлены.</p>
+  </main>
+
+</body>
+</html>

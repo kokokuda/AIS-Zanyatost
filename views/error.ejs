@@ -1,0 +1,11 @@
+<%- include('partials/head', { title: title }) %>
+<body>
+<%- include('partials/topbar') %>
+<main class="container-wide">
+  <h1><%= title %></h1>
+  <section class="card">
+    <p class="lead"><%= message %></p>
+    <a class="btn btn-outline btn-inline" href="/">На главную</a>
+  </section>
+</main>
+<%- include('partials/foot') %>

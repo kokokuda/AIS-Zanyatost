@@ -1,0 +1,14 @@
+<%- include('partials/head', { title: title }) %>
+<body>
+<%- include('partials/topbar') %>
+<% if (nav === 'jobseeker') { %><%- include('partials/nav-jobseeker', { current: current }) %><% } %>
+<main class="container-wide">
+  <h1><%= title %></h1>
+  <section class="card">
+    <p class="lead">Этот раздел будет добавлен на следующих шагах.</p>
+    <% if (nav === 'jobseeker') { %>
+    <a class="btn btn-outline btn-inline" href="/jobseeker">В личный кабинет</a>
+    <% } %>
+  </section>
+</main>
+<%- include('partials/foot') %>

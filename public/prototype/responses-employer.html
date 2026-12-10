@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отклики — АИС «Занятость»</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="topbar topbar-app">
+    <div class="topbar-inner">
+      <div class="brand">
+        АИС «Занятость»
+        <small>Содействие занятости населения</small>
+      </div>
+      <div class="user">
+        ООО «Логистик-Плюс» · <a href="index.html">Выйти</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Навигация работодателя -->
+  <nav class="nav" aria-label="Разделы кабинета работодателя">
+    <ul>
+      <li>
+        <a href="vacancies-employer.html">Мои вакансии</a>
+      </li>
+      <li>
+        <a href="vacancy-new.html">Разместить вакансию</a>
+      </li>
+      <li>
+        <a href="responses-employer.html" aria-current="page">Отклики</a>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="container-wide">
+
+    <!-- Заголовок -->
+    <div class="page-head">
+      <div>
+        <h1>Отклики соискателей</h1>
+        <p class="lead">
+          Просмотр кандидатов, откликнувшихся на ваши вакансии.
+        </p>
+      </div>
+    </div>
+
+    <!-- Сводные показатели -->
+    <section class="stats section">
+      <div class="card stat">
+        <div class="num">12</div>
+        <div class="label">Всего откликов</div>
+      </div>
+
+      <div class="card stat">
+        <div class="num">5</div>
+        <div class="label">Новых откликов</div>
+      </div>
+
+      <div class="card stat">
+        <div class="num">4</div>
+        <div class="label">Приглашения отправлены</div>
+      </div>
+    </section>
+
+    <!-- Фильтры -->
+    <section class="card section">
+      <h2>Поиск и фильтрация</h2>
+
+      <form action="responses-employer.html" method="get" class="filters">
+        <div class="field">
+          <label for="candidate">ФИО соискателя</label>
+          <input
+            type="text"
+            id="candidate"
+            name="candidate"
+            placeholder="Введите фамилию или имя"
+          >
+        </div>
+
+        <div class="field">
+          <label for="vacancy">Вакансия</label>
+          <select id="vacancy" name="vacancy">
+            <option value="">Все вакансии</option>
+            <option>Менеджер по продажам</option>
+            <option>Оператор склада</option>
+            <option>Водитель-экспедитор</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="status">Статус отклика</label>
+          <select id="status" name="status">
+            <option value="">Все статусы</option>
+            <option>Новый</option>
+            <option>На рассмотрении</option>
+            <option>Приглашение отправлено</option>
+            <option>Отказ</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-inline">
+          Найти
+        </button>
+      </form>
+    </section>
+
+    <!-- Таблица откликов -->
+    <section class="card section">
+      <h2>Список откликов</h2>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Соискатель</th>
+              <th scope="col">Вакансия</th>
+              <th scope="col">Дата отклика</th>
+              <th scope="col">Опыт работы</th>
+              <th scope="col">Статус</th>
+              <th scope="col">Действия</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>
+                <strong>Смирнов Алексей Олегович</strong>
+                <div class="muted">alex.smirnov@example.com</div>
+              </td>
+              <td>Менеджер по продажам</td>
+              <td class="nowrap">21.10.2026</td>
+              <td>3 года</td>
+              <td><span class="badge badge-wait">Новый</span></td>
+              <td>
+                <div class="response-actions">
+                  <button type="button" class="btn btn-primary btn-sm" disabled>
+                    Открыть резюме
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" disabled>
+                    Пригласить
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <strong>Кузнецова Анна Игоревна</strong>
+                <div class="muted">anna.kuz@example.com</div>
+              </td>
+              <td>Оператор склада</td>
+              <td class="nowrap">20.10.2026</td>
+              <td>1 год</td>
+              <td><span class="badge badge-neutral">На рассмотрении</span></td>
+              <td>
+                <div class="response-actions">
+                  <button type="button" class="btn btn-primary btn-sm" disabled>
+                    Открыть резюме
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" disabled>
+                    Пригласить
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <strong>Павлов Дмитрий Сергеевич</strong>
+                <div class="muted">d.pavlov@example.com</div>
+              </td>
+              <td>Водитель-экспедитор</td>
+              <td class="nowrap">19.10.2026</td>
+              <td>5 лет</td>
+              <td><span class="badge badge-ok">Приглашение отправлено</span></td>
+              <td>
+                <div class="response-actions">
+                  <button type="button" class="btn btn-primary btn-sm" disabled>
+                    Открыть резюме
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <strong>Орлова Елена Викторовна</strong>
+                <div class="muted">elena.orlova@example.com</div>
+              </td>
+              <td>Менеджер по продажам</td>
+              <td class="nowrap">17.10.2026</td>
+              <td>Без опыта</td>
+              <td><span class="badge badge-no">Отказ</span></td>
+              <td>
+                <div class="response-actions">
+                  <button type="button" class="btn btn-primary btn-sm" disabled>
+                    Открыть резюме
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <strong>Волков Максим Андреевич</strong>
+                <div class="muted">max.volkov@example.com</div>
+              </td>
+              <td>Оператор склада</td>
+              <td class="nowrap">16.10.2026</td>
+              <td>2 года</td>
+              <td><span class="badge badge-wait">Новый</span></td>
+              <td>
+                <div class="response-actions">
+                  <button type="button" class="btn btn-primary btn-sm" disabled>
+                    Открыть резюме
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" disabled>
+                    Пригласить
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="hint">
+        В таблице представлены примеры откликов. Данные соискателей вымышлены.
+      </p>
+    </section>
+
+    <p class="note">Учебный прототип. Данные не загружаются из базы данных.</p>
+
+  </main>
+
+  <style>
+    .response-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 125px;
+    }
+
+    .response-actions .btn {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 600px) {
+      .response-actions {
+        min-width: 0;
+      }
+    }
+  </style>
+
+</body>
+</html>

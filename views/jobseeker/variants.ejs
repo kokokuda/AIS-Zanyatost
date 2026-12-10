@@ -1,0 +1,58 @@
+<%- include('../partials/head', { title }) %>
+<div class="page-layout">
+  <%- include('../partials/nav-jobseeker', { nav, current }) %>
+  <main class="page-main">
+    <%- include('../partials/topbar', { title }) %>
+    <section class="content-section">
+      <h1>Варианты работы</h1>
+      <p class="lead">Вакансии, предложенные специалистом службы занятости. По каждому варианту необходимо сообщить результат переговоров с работодателем.</p>
+      <% if (flash) { %><div class="form-alert <%= flash.type === 'success' ? 'form-alert-success' : 'form-alert-error' %>"><%= flash.message %></div><% } %>
+      <% if (!application) { %>
+        <div class="empty-state"><h2>Сначала подайте заявление</h2><p>После рассмотрения заявления специалист сможет предложить варианты работы.</p><a href="/jobseeker/application" class="btn btn-primary">Перейти к заявлению</a></div>
+      <% } else if (!variants.length) { %>
+        <div class="empty-state"><h2>Пока нет предложенных вариантов</h2><p>Когда специалист службы занятости подберёт вакансии, они появятся на этой странице.</p></div>
+      <% } else { %>
+        <section class="resume-card">
+          <h2>Предложенные варианты</h2>
+          <div class="variants-list">
+            <% variants.forEach((item) => { %>
+              <article class="variant-item">
+                <div class="variant-heading"><div><h3><%= item.Должность %></h3><p><%= item.Организация %></p></div><span class="badge <%= item.Исход ? outcomeBadge(item.Исход) : 'badge-wait' %>"><%= item.Исход ? capFirst(item.Исход) : 'Результат не сообщён' %></span></div>
+                <dl class="variant-details">
+                  <dt>Предложена</dt><dd><%= fmtDate(item.Дата_предложения) %></dd>
+                  <dt>Специалист</dt><dd><%= item.Специалист ? shortName(item.Специалист) : 'Не указан' %></dd>
+                  <dt>Регион</dt><dd><%= item.Регион || 'Не указан' %></dd>
+                  <dt>Зарплата</dt><dd><%= item.Зарплата != null ? fmtMoney(item.Зарплата) : 'Не указана' %></dd>
+                  <% if (item.Требования) { %><dt>Требования</dt><dd><%= item.Требования %></dd><% } %>
+                  <% if (item.Условия) { %><dt>Условия</dt><dd><%= item.Условия %></dd><% } %>
+                  <% if (item.Дата_сообщения_исхода) { %><dt>Результат сообщён</dt><dd><%= fmtDate(item.Дата_сообщения_исхода) %></dd><% } %>
+                  <% if (item.Причина_отказа) { %><dt>Причина отказа</dt><dd><%= item.Причина_отказа %></dd><% } %>
+                </dl>
+                <% if (!item.Исход) { %>
+                  <form class="outcome-form" action="/jobseeker/variants/<%= item.Код_варианта %>/result" method="POST">
+                    <h4>Сообщить результат переговоров</h4>
+                    <label for="outcome-<%= item.Код_варианта %>">Результат *</label>
+                    <select id="outcome-<%= item.Код_варианта %>" name="outcome" required>
+                      <option value="">Выберите результат</option>
+                      <option value="приглашён на работу">Приглашён на работу</option>
+                      <option value="отказ работодателя">Отказ работодателя</option>
+                      <option value="отказ соискателя">Отказ соискателя</option>
+                    </select>
+                    <label for="reason-<%= item.Код_варианта %>">Причина отказа</label>
+                    <textarea id="reason-<%= item.Код_варианта %>" name="reason" maxlength="600" rows="3" placeholder="Обязательно, если был отказ"></textarea>
+                    <button type="submit" class="btn btn-primary">Отправить результат</button>
+                  </form>
+                <% } %>
+              </article>
+            <% }) %>
+          </div>
+          <p class="hint">Укажите фактический результат переговоров. Если работодатель отказал, это отличается от отказа соискателя.</p>
+        </section>
+      <% } %>
+    </section>
+  </main>
+</div>
+<style>
+.content-section{max-width:1100px;margin:0 auto;padding:24px}.variants-list{display:grid;gap:16px}.variant-item{border:1px solid #e5e7eb;border-radius:12px;padding:20px}.variant-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}.variant-heading h3{margin:0 0 6px}.variant-heading p{margin:0;color:#666}.variant-details{display:grid;grid-template-columns:180px 1fr;gap:9px 14px;margin:18px 0}.variant-details dt{color:#666}.variant-details dd{margin:0;overflow-wrap:anywhere}.outcome-form{display:grid;gap:10px;border-top:1px solid #eee;padding-top:18px}.outcome-form label{font-weight:600}.outcome-form select,.outcome-form textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font:inherit}.form-alert{padding:14px 16px;border-radius:8px;margin:16px 0}.form-alert-success{background:#e7f7ed;color:#17653a}.form-alert-error{background:#fff0f0;color:#982525}@media(max-width:600px){.variant-details{grid-template-columns:1fr;gap:5px}.variant-details dd{margin-bottom:8px}}
+</style>
+<%- include('../partials/foot') %>

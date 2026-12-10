@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Резюме — АИС «Занятость»</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .field input, .field select { min-height: 44px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar topbar-app">
+    <div class="topbar-inner">
+      <div class="brand">АИС «Занятость»
+        <small>Содействие занятости населения</small>
+      </div>
+      <div class="user">Иванова Мария Сергеевна · <a href="index.html">Выйти</a></div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Разделы кабинета соискателя">
+    <ul>
+      <li><a href="cabinet-jobseeker.html">Кабинет</a></li>
+      <li><a href="resumes.html" aria-current="page">Резюме</a></li>
+      <li><a href="vacancies-search.html">Поиск вакансий</a></li>
+      <li><a href="responses-jobseeker.html">Мои отклики</a></li>
+      <li><a href="application-jobseeker.html">Заявление</a></li>
+      <li><a href="variants-jobseeker.html">Варианты работы</a></li>
+    </ul>
+  </nav>
+
+  <main class="container-wide">
+
+    <h1>Резюме</h1>
+    <p class="lead">Резюме используется для автоматического подбора вакансий и для откликов.</p>
+
+    <section class="card section">
+      <h2>Мои резюме</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Должность</th>
+              <th scope="col">Регион</th>
+              <th scope="col">Желаемая зарплата</th>
+              <th scope="col">Опыт</th>
+              <th scope="col">Создано</th>
+              <th scope="col">Действия</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Кладовщик</td>
+              <td>Санкт-Петербург</td>
+              <td class="nowrap">40&nbsp;000&nbsp;₽</td>
+              <td>3 года</td>
+              <td>02.10.2026</td>
+              <td class="nowrap">
+                <button type="button" class="btn btn-outline btn-inline btn-sm">Изменить</button>
+                <button type="button" class="btn btn-outline btn-inline btn-sm">Удалить</button>
+              </td>
+            </tr>
+            <tr>
+              <td>Продавец-консультант</td>
+              <td>Санкт-Петербург</td>
+              <td class="nowrap">35&nbsp;000&nbsp;₽</td>
+              <td>5 лет</td>
+              <td>02.10.2026</td>
+              <td class="nowrap">
+                <button type="button" class="btn btn-outline btn-inline btn-sm">Изменить</button>
+                <button type="button" class="btn btn-outline btn-inline btn-sm">Удалить</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card section">
+      <h2>Новое резюме</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="r-position">Желаемая должность</label>
+          <input type="text" id="r-position">
+        </div>
+        <div class="field">
+          <label for="r-region">Регион</label>
+          <select id="r-region">
+            <option>Санкт-Петербург</option>
+            <option>Ленинградская область</option>
+            <option>Другой регион</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="r-salary">Желаемая зарплата, ₽</label>
+          <input type="number" id="r-salary" min="0" step="1000">
+        </div>
+        <div class="field">
+          <label for="r-exp">Опыт работы, лет</label>
+          <input type="number" id="r-exp" min="0">
+        </div>
+      </div>
+      <div class="field">
+        <label for="r-edu">Образование</label>
+        <input type="text" id="r-edu">
+      </div>
+      <div class="field">
+        <label for="r-skills">Навыки</label>
+        <textarea id="r-skills"></textarea>
+      </div>
+      <div class="field">
+        <label for="r-file">Файл резюме</label>
+        <input type="file" id="r-file" accept=".doc,.docx,.pdf">
+        <span class="hint">Форматы: DOC, DOCX, PDF.</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-inline">Сохранить резюме</button>
+    </section>
+
+    <p class="note">Учебный прототип. Все данные вымышлены.</p>
+  </main>
+
+</body>
+</html>

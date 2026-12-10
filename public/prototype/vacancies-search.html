@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поиск вакансий — АИС «Занятость»</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .vac { border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; background: #fff; }
+    .vac-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .vac h3 { margin: 0 0 2px; font-size: 1.05rem; }
+    .vac .salary { font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+    .vac details { margin-top: 10px; }
+    .vac summary { cursor: pointer; color: var(--blue); font-weight: 600; }
+    .vac .kv { margin-top: 10px; }
+    .vac .act { margin: 12px 0 0; }
+    .field input, .field select { min-height: 44px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar topbar-app">
+    <div class="topbar-inner">
+      <div class="brand">АИС «Занятость»
+        <small>Содействие занятости населения</small>
+      </div>
+      <div class="user">Иванова Мария Сергеевна · <a href="index.html">Выйти</a></div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Разделы кабинета соискателя">
+    <ul>
+      <li><a href="cabinet-jobseeker.html">Кабинет</a></li>
+      <li><a href="resumes.html">Резюме</a></li>
+      <li><a href="vacancies-search.html" aria-current="page">Поиск вакансий</a></li>
+      <li><a href="responses-jobseeker.html">Мои отклики</a></li>
+      <li><a href="application-jobseeker.html">Заявление</a></li>
+      <li><a href="variants-jobseeker.html">Варианты работы</a></li>
+    </ul>
+  </nav>
+
+  <main class="container-wide">
+
+    <h1>Поиск вакансий</h1>
+
+    <section class="card section">
+      <div class="filters">
+        <div class="field">
+          <label for="s-position">Должность</label>
+          <input type="text" id="s-position" placeholder="Например, кладовщик">
+        </div>
+        <div class="field">
+          <label for="s-region">Регион</label>
+          <select id="s-region">
+            <option>Санкт-Петербург</option>
+            <option>Ленинградская область</option>
+            <option>Все регионы</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-salary">Зарплата от, ₽</label>
+          <input type="number" id="s-salary" min="0" step="1000">
+        </div>
+        <div class="field">
+          <label for="s-exp">Опыт до, лет</label>
+          <input type="number" id="s-exp" min="0">
+        </div>
+        <button type="button" class="btn btn-primary btn-inline">Найти</button>
+        <button type="button" class="btn btn-outline btn-inline">Подобрать по моему резюме</button>
+      </div>
+    </section>
+
+    <section class="card section">
+      <h2>Найдено вакансий: 5</h2>
+      <div class="field">
+        <label for="s-resume">Резюме для отклика</label>
+        <select id="s-resume">
+          <option>Кладовщик</option>
+          <option>Продавец-консультант</option>
+        </select>
+      </div>
+
+      <article class="vac">
+        <div class="vac-head">
+          <div>
+            <h3>Кладовщик-учётчик</h3>
+            <div class="muted">ООО «Стройбаза» · Санкт-Петербург</div>
+          </div>
+          <div class="salary">43&nbsp;000&nbsp;₽</div>
+        </div>
+        <details>
+          <summary>Подробнее</summary>
+          <dl class="kv">
+            <dt>Требования</dt>
+            <dd>Опыт складского учёта от 1 года, знание 1С</dd>
+            <dt>Условия</dt>
+            <dd>Полный день, оформление по ТК РФ</dd>
+          </dl>
+        </details>
+        <p class="act"><button type="button" class="btn btn-primary btn-inline">Откликнуться</button></p>
+      </article>
+      <article class="vac">
+        <div class="vac-head">
+          <div>
+            <h3>Водитель-экспедитор</h3>
+            <div class="muted">ООО «Логистик-Плюс» · Санкт-Петербург</div>
+          </div>
+          <div class="salary">52&nbsp;000&nbsp;₽</div>
+        </div>
+        <details>
+          <summary>Подробнее</summary>
+          <dl class="kv">
+            <dt>Требования</dt>
+            <dd>Права категории B, опыт от 2 лет</dd>
+            <dt>Условия</dt>
+            <dd>График 5/2, служебный автомобиль</dd>
+          </dl>
+        </details>
+        <p class="act"><span class="badge badge-ok">Отклик отправлен 12.10.2026</span></p>
+      </article>
+      <article class="vac">
+        <div class="vac-head">
+          <div>
+            <h3>Продавец-кассир</h3>
+            <div class="muted">ООО «Продмаркет» · Санкт-Петербург</div>
+          </div>
+          <div class="salary">36&nbsp;000&nbsp;₽</div>
+        </div>
+        <details>
+          <summary>Подробнее</summary>
+          <dl class="kv">
+            <dt>Требования</dt>
+            <dd>Опыт работы в рознице приветствуется</dd>
+            <dt>Условия</dt>
+            <dd>Сменный график 2/2</dd>
+          </dl>
+        </details>
+        <p class="act"><button type="button" class="btn btn-primary btn-inline">Откликнуться</button></p>
+      </article>
+      <article class="vac">
+        <div class="vac-head">
+          <div>
+            <h3>Кладовщик</h3>
+            <div class="muted">ООО «Склад-Центр» · Санкт-Петербург</div>
+          </div>
+          <div class="salary">45&nbsp;000&nbsp;₽</div>
+        </div>
+        <details>
+          <summary>Подробнее</summary>
+          <dl class="kv">
+            <dt>Требования</dt>
+            <dd>Опыт работы на складе от 2 лет</dd>
+            <dt>Условия</dt>
+            <dd>График 5/2, соцпакет</dd>
+          </dl>
+        </details>
+        <p class="act"><span class="badge badge-ok">Отклик отправлен 06.10.2026</span></p>
+      </article>
+      <article class="vac">
+        <div class="vac-head">
+          <div>
+            <h3>Комплектовщик заказов</h3>
+            <div class="muted">ООО «Маркет-Опт» · Санкт-Петербург</div>
+          </div>
+          <div class="salary">41&nbsp;000&nbsp;₽</div>
+        </div>
+        <details>
+          <summary>Подробнее</summary>
+          <dl class="kv">
+            <dt>Требования</dt>
+            <dd>Без опыта, обучение на месте</dd>
+            <dt>Условия</dt>
+            <dd>Сменный график, питание</dd>
+          </dl>
+        </details>
+        <p class="act"><span class="badge badge-ok">Отклик отправлен 15.10.2026</span></p>
+      </article>
+    </section>
+
+    <p class="note">Учебный прототип. Все данные вымышлены.</p>
+  </main>
+
+</body>
+</html>

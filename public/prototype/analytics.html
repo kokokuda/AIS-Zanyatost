@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аналитика и отчётность — АИС «Занятость»</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar topbar-app">
+    <div class="topbar-inner">
+        <div class="brand">
+            АИС «Занятость»
+            <small>Аналитика и отчётность</small>
+        </div>
+
+        <div class="user">
+            Сотрудник ЦЗН · Аналитик
+            &nbsp;|&nbsp;
+            <a href="index.html">Выйти</a>
+        </div>
+    </div>
+</header>
+
+<main class="container-wide">
+
+    <div class="page-head">
+        <div>
+            <h1>Аналитика и отчётность</h1>
+            <p class="lead">
+                Анализ показателей рынка труда и формирование отчётов
+            </p>
+        </div>
+    </div>
+
+    <!-- Сводные показатели -->
+    <section class="section">
+        <div class="stats">
+
+            <article class="card stat">
+                <div class="label">Активные вакансии</div>
+                <div class="num">1 248</div>
+                <div class="muted">По данным системы</div>
+            </article>
+
+            <article class="card stat">
+                <div class="label">Соискатели на учёте</div>
+                <div class="num">386</div>
+                <div class="muted">Текущий период</div>
+            </article>
+
+            <article class="card stat">
+                <div class="label">Трудоустроено</div>
+                <div class="num">174</div>
+                <div class="muted">За выбранный период</div>
+            </article>
+
+        </div>
+        <p class="muted">
+            Демонстрационные данные. В реальной системе показатели
+            рассчитываются на основе данных базы данных.
+        </p>
+    </section>
+
+    <!-- Формирование отчёта -->
+    <section class="section card">
+        <h2>Формирование отчёта</h2>
+
+        <form action="#" method="get">
+
+            <div class="grid-2">
+                <div class="field">
+                    <label for="report-type">Тип отчёта</label>
+                    <select id="report-type" name="report-type">
+                        <option value="employment">Статистика трудоустройства</option>
+                        <option value="vacancies">Анализ вакансий</option>
+                        <option value="jobseekers">Статистика соискателей</option>
+                        <option value="salary">Анализ заработной платы</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="region">Регион</label>
+                    <select id="region" name="region">
+                        <option value="all">Все регионы</option>
+                        <option value="region-1">Регион 1</option>
+                        <option value="region-2">Регион 2</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="date-from">Начало периода</label>
+                    <input type="date" id="date-from" name="date-from"
+                           value="2026-10-01">
+                </div>
+
+                <div class="field">
+                    <label for="date-to">Конец периода</label>
+                    <input type="date" id="date-to" name="date-to"
+                           value="2026-10-20">
+                </div>
+            </div>
+
+            <button class="btn btn-primary" type="button"
+                    onclick="document.getElementById('report-result')
+                    .hidden = false">
+                Сформировать отчёт
+            </button>
+
+        </form>
+    </section>
+
+    <!-- Результаты отчёта -->
+    <section class="section card" id="report-result" hidden>
+        <div class="page-head">
+            <h2>Результаты отчёта</h2>
+            <button class="btn btn-outline btn-inline" type="button"
+                    onclick="window.print()">
+                Печать
+            </button>
+        </div>
+
+        <p class="muted">
+            Пример статистики за выбранный период.
+        </p>
+
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Показатель</th>
+                        <th>Значение</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Количество открытых вакансий</td>
+                        <td>1 248</td>
+                    </tr>
+                    <tr>
+                        <td>Количество зарегистрированных соискателей</td>
+                        <td>386</td>
+                    </tr>
+                    <tr>
+                        <td>Количество трудоустроенных граждан</td>
+                        <td>174</td>
+                    </tr>
+                    <tr>
+                        <td>Доля трудоустроенных соискателей</td>
+                        <td>45%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="hint">
+            Значения приведены для демонстрации интерфейса
+            и не рассчитываются автоматически.
+        </p>
+    </section>
+
+</main>
+
+</body>
+</html>

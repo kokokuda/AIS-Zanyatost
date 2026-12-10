@@ -1,0 +1,27 @@
+<%- include('../partials/head', { title }) %>
+<body>
+  <%- include('../partials/topbar-employer', { profile: null }) %>
+  <%- include('../partials/nav-employer', { current }) %>
+  <main class="container-wide">
+    <div class="page-head"><div><h1>Собеседования</h1><p class="lead">Приглашения, ответы кандидатов и результаты встреч.</p></div></div>
+    <% if (success) { %><p class="success"><%= success === 'result' ? 'Результат собеседования сохранён.' : 'Приглашение отправлено соискателю.' %></p><% } %>
+    <% if (!items.length) { %><section class="card section"><p>Пока нет приглашений на собеседование. Создать приглашение можно из раздела «Отклики».</p></section><% } %>
+    <% items.forEach(item => { %>
+      <section class="card section">
+        <div class="page-head"><div><h2><%= item.Соискатель %></h2><p class="muted"><%= item.Должность %> · <%= item.Регион || 'Регион не указан' %> · <%= item.Email || '' %></p></div><strong><%= item.Статус || 'Статус не задан' %></strong></div>
+        <div class="grid-2"><p><span class="muted">Дата:</span><br><strong><%= fmtDate(item.Дата_время) %></strong></p><p><span class="muted">Формат:</span><br><strong><%= item.Формат || 'Не указан' %></strong></p>
+        <% if (item.Место) { %><p><span class="muted">Место:</span><br><%= item.Место %></p><% } %>
+        <% if (item.Ссылка) { %><p><span class="muted">Ссылка:</span><br><a href="<%= item.Ссылка %>" target="_blank" rel="noopener noreferrer"><%= item.Ссылка %></a></p><% } %></div>
+        <% if (item.Сообщение) { %><p><span class="muted">Сообщение:</span><br><%= item.Сообщение %></p><% } %>
+        <% if (item.Результат) { %><p><strong>Результат:</strong> <%= item.Результат %></p><% } %>
+        <% if (item.Статус === 'Принято') { %>
+          <form method="post" action="/employer/interviews/<%= item.Код_собеседования %>/result" class="filters">
+            <div class="field"><label for="result-<%= item.Код_собеседования %>">Итог собеседования</label><select id="result-<%= item.Код_собеседования %>" name="result" required><option value="">Выберите результат</option><option>Успешно</option><option>Отказ работодателя</option><option>Отказ соискателя</option><option>Повторное собеседование</option></select></div>
+            <button class="btn btn-primary btn-inline" type="submit">Сохранить результат</button>
+          </form>
+        <% } %>
+      </section>
+    <% }) %>
+  </main>
+  <%- include('../partials/foot') %>
+</body>
